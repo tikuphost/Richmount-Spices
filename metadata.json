@@ -1,0 +1,6 @@
+{
+  "name": "Richmount Spices",
+  "description": "Premium farm-to-table organic spices, artisanal blends, and wholesale spice exports with full traceability, quotes, and culinary knowledge.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
