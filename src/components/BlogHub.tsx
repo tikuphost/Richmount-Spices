@@ -133,6 +133,7 @@ export const BlogHub: React.FC = () => {
       cookTime: newPostCookTime,
       servings: '4 Portions',
       difficulty: newPostDifficulty,
+      readTime: '4 min read',
       ingredients: newPostIngredients.split('\n').filter(Boolean),
       instructions: newPostInstructions.split('\n').filter(Boolean),
       spiceNotes: 'Freshly ground spices offer triple volatile flavor retention.'

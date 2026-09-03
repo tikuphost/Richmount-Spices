@@ -189,10 +189,13 @@ export const AdminDashboard: React.FC = () => {
     e.preventDefault();
     if (!newProdName.trim()) return;
 
+    const catObj = categories.find(c => c.id === newProdCategory);
+
     addProduct({
       name: newProdName,
       botanicalName: newProdBotanical || 'Botanica Naturalis',
       categoryId: newProdCategory,
+      categoryName: catObj ? catObj.name : 'Premium Spices',
       shortDesc: newProdDesc || 'Artisanal single-estate export grade botanical.',
       fullDesc: newProdDesc || 'Single-origin spice harvested at volatile aromatic peak with audited food safety specifications.',
       origin: newProdOrigin,
@@ -201,6 +204,8 @@ export const AdminDashboard: React.FC = () => {
       minOrderQtyKg: parseInt(newProdMoq) || 5,
       imageUrl: newProdImg,
       aromaNotes: ['Warm', 'Earthy', 'Volatile'],
+      culinaryUses: ['Commercial Seasonings', 'Curry Powders', 'Bakery Extract'],
+      pairingNotes: 'Cardamom, Black Pepper, Star Anise',
       grindOptions: ['Whole', 'Coarse', 'Fine Powder'],
       heatLevel: 2,
       certifications: ['ISO 22000', 'USDA Organic', 'HACCP'],

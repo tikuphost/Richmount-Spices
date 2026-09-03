@@ -30,7 +30,7 @@ export type NavPage = 'home' | 'about' | 'categories' | 'products' | 'stories' |
 
 interface ToastNotification {
   id: string;
-  type: 'success' | 'info' | 'warning';
+  type: 'success' | 'info' | 'warning' | 'error';
   title: string;
   message: string;
 }
