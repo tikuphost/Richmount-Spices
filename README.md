@@ -36,7 +36,7 @@
 - [Node.js](https://nodejs.org/) (version 18 or higher)
 - `npm` or `yarn` or `pnpm`
 
-### Installation
+### Installation & Local Run
 
 1. **Clone the repository:**
    ```bash
@@ -59,6 +59,18 @@
    ```bash
    npm run build
    ```
+   This generates static production-ready files in the `dist/` directory with relative asset paths configured for instant hosting on any server or GitHub Pages.
+
+---
+
+## 🌐 Deploying to GitHub Pages
+
+To host this website on GitHub Pages:
+
+1. Push this repository to GitHub.
+2. Go to your repository **Settings** &gt; **Pages** (in the left sidebar).
+3. Under **Build and deployment** &gt; **Source**, select **GitHub Actions**.
+4. The included `.github/workflows/deploy.yml` workflow will automatically build and publish the website to your live `https://<username>.github.io/<repo-name>/` URL without white-screen asset resolution issues!
 
 ---
 
