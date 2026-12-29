@@ -8,41 +8,85 @@ import {
   CareerOpening, 
   OtherVenture, 
   QuotationRequest,
-  CurrentUser 
+  CurrentUser,
+  ChatMessage,
+  ChatSession,
+  PushNotification,
+  AdminAccount,
+  JobApplication,
+  CompanySettings,
+  SocialLink,
+  SiteVisibility,
+  SiteContent
 } from '../types';
+
+export const DEFAULT_LOGO_URL = '/assets/aistudio/Ornate_Golden_Baroque_Letter_R_6a88bb08.png';
 
 export const INITIAL_USERS: CurrentUser[] = [
   {
     id: 'usr-1',
     name: 'Richmount Admin',
     email: 'admin@richmountexim.com',
+    password: 'password123',
     role: 'super_admin',
-    avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80',
-    title: 'Managing Director & Quality Head'
+    avatar: '/images/avatars/avatar-1.svg',
+    title: 'Managing Director & Quality Head',
+    status: 'active',
+    bio: 'Founder and Chief Quality Officer overseeing global agricultural export operations.',
+    joinedDate: '2024-01-15',
+    postsCount: 12
   },
   {
     id: 'usr-2',
     name: 'Export Lead',
     email: 'export@richmountexim.com',
+    password: 'password123',
     role: 'export_manager',
-    avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80',
-    title: 'Global Trade & Logistics Manager'
+    avatar: '/images/avatars/avatar-2.svg',
+    title: 'Global Trade & Logistics Manager',
+    status: 'active',
+    bio: 'Maritime logistics specialist managing port container customs and overseas consignments.',
+    joinedDate: '2024-03-10',
+    postsCount: 4
   },
   {
     id: 'usr-3',
-    name: 'Culinary Master',
+    name: 'Master Chef Tariq',
     email: 'culinary@richmountexim.com',
+    password: 'password123',
     role: 'blog_contributor',
-    avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=80',
-    title: 'Culinary & Spice Specialist'
+    avatar: '/images/avatars/avatar-3.svg',
+    title: 'Culinary Specialist & Executive Chef',
+    status: 'active',
+    bio: 'Spice master dedicated to preserving authentic slow-cooked Indian culinary formulas.',
+    joinedDate: '2024-06-20',
+    postsCount: 8
   },
   {
     id: 'usr-4',
-    name: 'Global Importer',
-    email: 'buyer@globalimport.com',
+    name: 'Elena Rostova',
+    email: 'elena.rostova@community.org',
+    password: 'password123',
     role: 'customer',
-    avatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=200&q=80',
-    title: 'International Wholesale Buyer'
+    avatar: '/images/avatars/avatar-4.svg',
+    title: 'Organic Food Blogger & Community Chef',
+    status: 'active',
+    bio: 'Food enthusiast and plant-based nutrition blogger exploring Indian spice health benefits.',
+    joinedDate: '2025-02-14',
+    postsCount: 1
+  },
+  {
+    id: 'usr-5',
+    name: 'Marcus Vance',
+    email: 'marcus.vance@wholespice.co.uk',
+    password: 'password123',
+    role: 'customer',
+    avatar: '/images/avatars/avatar-5.svg',
+    title: 'European Specialty Importer',
+    status: 'active',
+    bio: 'Wholesale spice buyer sourcing single-origin Malabar black pepper and cardamom.',
+    joinedDate: '2025-04-18',
+    postsCount: 0
   }
 ];
 
@@ -56,9 +100,9 @@ export const INITIAL_HERO_BANNERS: HeroBanner[] = [
     ctaAction: 'products',
     secondaryCtaText: 'Request Wholesale Quote',
     secondaryCtaAction: 'quote',
-    imageUrl: 'https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=1600&q=85',
-    videoUrl: 'https://assets.mixkit.co/videos/preview/mixkit-slow-motion-of-spices-falling-on-a-table-41484-large.mp4',
-    mediaType: 'video',
+    imageUrl: '/images/categories/spices-herbs.jpg',
+    videoUrl: '',
+    mediaType: 'image',
     originTag: 'Kerala & Across India',
     aromaTag: 'Pure • Natural • Premium'
   },
@@ -71,7 +115,7 @@ export const INITIAL_HERO_BANNERS: HeroBanner[] = [
     ctaAction: 'products',
     secondaryCtaText: 'Export Documentation',
     secondaryCtaAction: 'certificates',
-    imageUrl: 'https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=1600&q=85',
+    imageUrl: '/images/categories/rice.jpg',
     videoUrl: '',
     mediaType: 'image',
     originTag: 'Traditional Agro-Belts, India',
@@ -86,7 +130,7 @@ export const INITIAL_HERO_BANNERS: HeroBanner[] = [
     ctaAction: 'products',
     secondaryCtaText: 'Why Richmount',
     secondaryCtaAction: 'about',
-    imageUrl: 'https://images.unsplash.com/photo-1615485290382-441e4d049cb5?auto=format&fit=crop&w=1600&q=85',
+    imageUrl: '/images/categories/specialty-products.jpg',
     videoUrl: '',
     mediaType: 'image',
     originTag: 'Selected Farming Estates, India',
@@ -101,7 +145,7 @@ export const INITIAL_HERO_BANNERS: HeroBanner[] = [
     ctaAction: 'categories',
     secondaryCtaText: 'Ask For Quotation',
     secondaryCtaAction: 'quote',
-    imageUrl: 'https://images.unsplash.com/photo-1509358271058-acd22cc93898?auto=format&fit=crop&w=1600&q=85',
+    imageUrl: '/images/categories/pulses.jpg',
     videoUrl: '',
     mediaType: 'image',
     originTag: 'State-of-the-art Packaging',
@@ -116,7 +160,7 @@ export const INITIAL_HERO_BANNERS: HeroBanner[] = [
     ctaAction: 'about',
     secondaryCtaText: 'Contact Trade Desk',
     secondaryCtaAction: 'contact',
-    imageUrl: 'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1600&q=85',
+    imageUrl: '/images/banners/kerala-plantation.jpg',
     videoUrl: '',
     mediaType: 'image',
     originTag: 'Alappuzha & Cochin Ports',
@@ -132,7 +176,7 @@ export const INITIAL_CATEGORIES: Category[] = [
     number: '01',
     subtitle: 'Pure, Natural, Premium',
     description: 'Carefully selected spices, hygienically processed and rich in aroma and taste.',
-    imageUrl: 'https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=800&q=80',
+    imageUrl: '/images/categories/spices-herbs.jpg',
     productCount: 8,
     heroTag: 'Pure, Natural, Premium',
     featured: true,
@@ -152,7 +196,7 @@ export const INITIAL_CATEGORIES: Category[] = [
     number: '02',
     subtitle: 'Natural Goodness, Quality Selection',
     description: 'Richmount offers a selection of pulses as part of its agricultural product range.',
-    imageUrl: 'https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=800&q=80',
+    imageUrl: '/images/categories/pulses.jpg',
     productCount: 5,
     heroTag: 'Natural Goodness',
     featured: true,
@@ -170,7 +214,7 @@ export const INITIAL_CATEGORIES: Category[] = [
     number: '03',
     subtitle: 'Premium Rice Varieties',
     description: "Richmount's rice collection includes selected varieties intended for quality-conscious domestic and international markets.",
-    imageUrl: 'https://images.unsplash.com/photo-1536304993881-ff6e9eefa2a6?auto=format&fit=crop&w=800&q=80',
+    imageUrl: '/images/categories/rice.jpg',
     productCount: 5,
     heroTag: 'Premium Rice Selection',
     featured: true,
@@ -188,7 +232,7 @@ export const INITIAL_CATEGORIES: Category[] = [
     number: '04',
     subtitle: 'Selected Agricultural Products',
     description: "Richmount offers a range of seeds and agricultural products selected for its export catalogue.",
-    imageUrl: 'https://images.unsplash.com/photo-1515543237350-b3eea1ec8082?auto=format&fit=crop&w=800&q=80',
+    imageUrl: '/images/categories/seeds.jpg',
     productCount: 7,
     heroTag: 'Selected Agro Products',
     featured: true,
@@ -206,7 +250,7 @@ export const INITIAL_CATEGORIES: Category[] = [
     number: '05',
     subtitle: 'Natural Ingredients for Global Markets',
     description: 'A selection of specialty agricultural and food ingredients from Richmount.',
-    imageUrl: 'https://images.unsplash.com/photo-1615485290382-441e4d049cb5?auto=format&fit=crop&w=800&q=80',
+    imageUrl: '/images/categories/specialty-products.jpg',
     productCount: 9,
     heroTag: 'Natural Ingredients',
     featured: true,
@@ -242,7 +286,7 @@ export const INITIAL_PRODUCTS: SpiceProduct[] = [
     minOrderQtyKg: 10,
     inStock: true,
     featured: true,
-    imageUrl: 'https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=800&q=80',
+    imageUrl: '/images/products/sp-1.jpg',
     essentialOilContent: 'High Volatile Extract',
     moistureMax: '10.0%',
     culinaryUses: ['Tandoori Dishes', 'Curries & Gravies', 'Marinades', 'Dry Rubs'],
@@ -268,7 +312,7 @@ export const INITIAL_PRODUCTS: SpiceProduct[] = [
     minOrderQtyKg: 5,
     inStock: true,
     featured: true,
-    imageUrl: 'https://images.unsplash.com/photo-1509358271058-acd22cc93898?auto=format&fit=crop&w=800&q=80',
+    imageUrl: '/images/products/sp-2.jpg',
     essentialOilContent: '3.0% v/w',
     moistureMax: '11.0%',
     culinaryUses: ['Biryanis & Pulao', 'Curry Bases', 'Baking & Desserts', 'Spiced Teas & Beverages'],
@@ -294,7 +338,7 @@ export const INITIAL_PRODUCTS: SpiceProduct[] = [
     minOrderQtyKg: 25,
     inStock: true,
     featured: true,
-    imageUrl: 'https://images.unsplash.com/photo-1615485290382-441e4d049cb5?auto=format&fit=crop&w=800&q=80',
+    imageUrl: '/images/products/sp-3.jpg',
     essentialOilContent: '4.5% v/w',
     moistureMax: '9.0%',
     culinaryUses: ['Curries & Dals', 'Golden Milk & Teas', 'Seasoning Blends', 'Natural Coloring'],
@@ -320,7 +364,7 @@ export const INITIAL_PRODUCTS: SpiceProduct[] = [
     minOrderQtyKg: 10,
     inStock: true,
     featured: true,
-    imageUrl: 'https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=800&q=80',
+    imageUrl: '/images/products/sp-4.jpg?v=2',
     essentialOilContent: '3.8% v/w',
     moistureMax: '8.0%',
     culinaryUses: ['Dum Biryani', 'Pulao & Spiced Rice', 'Meat & Veggie Curries', 'Royal Marinades'],
@@ -346,7 +390,7 @@ export const INITIAL_PRODUCTS: SpiceProduct[] = [
     minOrderQtyKg: 20,
     inStock: true,
     featured: false,
-    imageUrl: 'https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=800&q=80',
+    imageUrl: '/images/products/sp-5.jpg',
     essentialOilContent: '1.2% v/w',
     moistureMax: '9.5%',
     culinaryUses: ['Curry Bases', 'Gravy Thickener', 'Vegetable Seasonings', 'Spice Rubs'],
@@ -372,7 +416,7 @@ export const INITIAL_PRODUCTS: SpiceProduct[] = [
     minOrderQtyKg: 2,
     inStock: true,
     featured: true,
-    imageUrl: 'https://images.unsplash.com/photo-1599940824399-b87987ceb72a?auto=format&fit=crop&w=800&q=80',
+    imageUrl: '/images/products/sp-6.jpg',
     essentialOilContent: '8.0% v/w',
     moistureMax: '8.5%',
     culinaryUses: ['Chai Masala', 'Biryanis', 'Indian Sweets & Desserts', 'Gourmet Baking'],
@@ -398,7 +442,7 @@ export const INITIAL_PRODUCTS: SpiceProduct[] = [
     minOrderQtyKg: 10,
     inStock: true,
     featured: true,
-    imageUrl: 'https://images.unsplash.com/photo-1509358271058-acd22cc93898?auto=format&fit=crop&w=800&q=80',
+    imageUrl: '/images/products/sp-7.jpg',
     essentialOilContent: '3.5% v/w',
     moistureMax: '10.5%',
     culinaryUses: ['Steaks & Roasts', 'Seasoning Finisher', 'Soups & Broths', 'Pickling'],
@@ -424,7 +468,7 @@ export const INITIAL_PRODUCTS: SpiceProduct[] = [
     minOrderQtyKg: 5,
     inStock: true,
     featured: true,
-    imageUrl: 'https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=800&q=80',
+    imageUrl: '/images/products/sp-8.jpg',
     essentialOilContent: '3.2% v/w',
     moistureMax: '7.5%',
     culinaryUses: ['Finishing Seasoning', 'Curries & Gravies', 'Vegetable Stir Fries', 'Dal Tadka'],
@@ -454,7 +498,7 @@ export const INITIAL_PRODUCTS: SpiceProduct[] = [
     minOrderQtyKg: 50,
     inStock: true,
     featured: true,
-    imageUrl: 'https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=800&q=80',
+    imageUrl: '/images/products/pl-1.jpg',
     essentialOilContent: 'N/A',
     moistureMax: '11.0%',
     culinaryUses: ['Sprouts & Salads', 'Moong Dal Soups', 'Curries', 'Khichdi'],
@@ -480,7 +524,7 @@ export const INITIAL_PRODUCTS: SpiceProduct[] = [
     minOrderQtyKg: 50,
     inStock: true,
     featured: false,
-    imageUrl: 'https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=800&q=80',
+    imageUrl: '/images/products/pl-2.jpg',
     essentialOilContent: 'N/A',
     moistureMax: '11.5%',
     culinaryUses: ['Idli & Dosa Batters', 'Dal Makhani', 'Vada', 'Pappadum'],
@@ -506,7 +550,7 @@ export const INITIAL_PRODUCTS: SpiceProduct[] = [
     minOrderQtyKg: 50,
     inStock: true,
     featured: true,
-    imageUrl: 'https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=800&q=80',
+    imageUrl: '/images/products/pl-3.jpg',
     essentialOilContent: 'N/A',
     moistureMax: '10.5%',
     culinaryUses: ['Sambar & Rasam', 'Dal Tadka', 'Lentil Stews', 'Soups'],
@@ -532,7 +576,7 @@ export const INITIAL_PRODUCTS: SpiceProduct[] = [
     minOrderQtyKg: 50,
     inStock: true,
     featured: false,
-    imageUrl: 'https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=800&q=80',
+    imageUrl: '/images/products/pl-4.jpg',
     essentialOilContent: 'N/A',
     moistureMax: '10.0%',
     culinaryUses: ['Chole Masala', 'Hummus', 'Mediterranean Salads', 'Curries'],
@@ -558,7 +602,7 @@ export const INITIAL_PRODUCTS: SpiceProduct[] = [
     minOrderQtyKg: 25,
     inStock: true,
     featured: false,
-    imageUrl: 'https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=800&q=80',
+    imageUrl: '/images/products/pl-5.jpg',
     essentialOilContent: 'N/A',
     moistureMax: '11.0%',
     culinaryUses: ['Traditional Soups', 'Sprouted Salads', 'Podi Powder', 'Stews'],
@@ -588,7 +632,7 @@ export const INITIAL_PRODUCTS: SpiceProduct[] = [
     minOrderQtyKg: 50,
     inStock: true,
     featured: true,
-    imageUrl: 'https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=800&q=80',
+    imageUrl: '/images/products/rc-1.jpg',
     essentialOilContent: 'Aromatic 2-AP Compound',
     moistureMax: '12.0%',
     culinaryUses: ['Royal Biryanis', 'Pulao', 'Fine Dining Pilaf', 'Fried Rice'],
@@ -614,7 +658,7 @@ export const INITIAL_PRODUCTS: SpiceProduct[] = [
     minOrderQtyKg: 50,
     inStock: true,
     featured: false,
-    imageUrl: 'https://images.unsplash.com/photo-1536304993881-ff6e9eefa2a6?auto=format&fit=crop&w=800&q=80',
+    imageUrl: '/images/products/rc-2.jpg?v=2',
     essentialOilContent: 'Natural Fragrance Compounds',
     moistureMax: '12.5%',
     culinaryUses: ['Asian Curries', 'Steamed Rice', 'Stir Fry', 'Rice Bowls'],
@@ -640,7 +684,7 @@ export const INITIAL_PRODUCTS: SpiceProduct[] = [
     minOrderQtyKg: 50,
     inStock: true,
     featured: false,
-    imageUrl: 'https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=800&q=80',
+    imageUrl: '/images/products/rc-3.jpg',
     essentialOilContent: 'N/A',
     moistureMax: '13.0%',
     culinaryUses: ['Daily Meals', 'Variety Rice (Lemon Rice, Curd Rice)', 'Sambar Rice'],
@@ -666,7 +710,7 @@ export const INITIAL_PRODUCTS: SpiceProduct[] = [
     minOrderQtyKg: 50,
     inStock: true,
     featured: true,
-    imageUrl: 'https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=800&q=80',
+    imageUrl: '/images/products/rc-4.jpg',
     essentialOilContent: 'Bran Nutrients',
     moistureMax: '12.5%',
     culinaryUses: ['Traditional Kerala Sadya Meals', 'Rice Gruel (Kanji)', 'Accompaniment for Fish Curry'],
@@ -692,7 +736,7 @@ export const INITIAL_PRODUCTS: SpiceProduct[] = [
     minOrderQtyKg: 50,
     inStock: true,
     featured: false,
-    imageUrl: 'https://images.unsplash.com/photo-1536304993881-ff6e9eefa2a6?auto=format&fit=crop&w=800&q=80',
+    imageUrl: '/images/products/rc-5.jpg?v=2',
     essentialOilContent: 'N/A',
     moistureMax: '12.0%',
     culinaryUses: ['Hospitality Catering', 'Everyday Steamed Rice', 'Commercial Food Service'],
@@ -722,7 +766,7 @@ export const INITIAL_PRODUCTS: SpiceProduct[] = [
     minOrderQtyKg: 25,
     inStock: true,
     featured: true,
-    imageUrl: 'https://images.unsplash.com/photo-1615485290382-441e4d049cb5?auto=format&fit=crop&w=800&q=80',
+    imageUrl: '/images/products/sd-1.jpg',
     essentialOilContent: '48%+ Natural Oil Content',
     moistureMax: '6.0%',
     culinaryUses: ['Tahini & Halva', 'Bakery Breads & Bagels', 'Confectionery', 'Asian Seasoning'],
@@ -748,7 +792,7 @@ export const INITIAL_PRODUCTS: SpiceProduct[] = [
     minOrderQtyKg: 20,
     inStock: true,
     featured: true,
-    imageUrl: 'https://images.unsplash.com/photo-1515543237350-b3eea1ec8082?auto=format&fit=crop&w=800&q=80',
+    imageUrl: '/images/products/sd-2.jpg',
     essentialOilContent: 'Natural Plant Lipids',
     moistureMax: '7.0%',
     culinaryUses: ['Trail Mixes & Granola', 'Bakery Topping', 'Gourmet Salads', 'Snack Roasting'],
@@ -774,7 +818,7 @@ export const INITIAL_PRODUCTS: SpiceProduct[] = [
     minOrderQtyKg: 25,
     inStock: true,
     featured: false,
-    imageUrl: 'https://images.unsplash.com/photo-1615485290382-441e4d049cb5?auto=format&fit=crop&w=800&q=80',
+    imageUrl: '/images/products/sd-3.jpg',
     essentialOilContent: 'High Omega-3 Oil Extract',
     moistureMax: '7.5%',
     culinaryUses: ['Smoothies & Cereals', 'Egg-Substitute in Vegan Baking', 'Artisan Bread Crusting'],
@@ -800,7 +844,7 @@ export const INITIAL_PRODUCTS: SpiceProduct[] = [
     minOrderQtyKg: 20,
     inStock: true,
     featured: true,
-    imageUrl: 'https://images.unsplash.com/photo-1515543237350-b3eea1ec8082?auto=format&fit=crop&w=800&q=80',
+    imageUrl: '/images/products/sd-4.jpg',
     essentialOilContent: 'High Mucilage & Omega-3',
     moistureMax: '8.0%',
     culinaryUses: ['Chia Seed Puddings', 'Hydration Drinks', 'Energy Bars', 'Yogurt Toppings'],
@@ -826,7 +870,7 @@ export const INITIAL_PRODUCTS: SpiceProduct[] = [
     minOrderQtyKg: 100,
     inStock: true,
     featured: false,
-    imageUrl: 'https://images.unsplash.com/photo-1551754655-cd27e38d2076?auto=format&fit=crop&w=800&q=80',
+    imageUrl: '/images/products/sd-5.jpg',
     essentialOilContent: 'N/A',
     moistureMax: '12.5%',
     culinaryUses: ['Cornmeal & Polenta', 'Tortillas & Chips', 'Snack Popcorn', 'Starch Extraction'],
@@ -852,7 +896,7 @@ export const INITIAL_PRODUCTS: SpiceProduct[] = [
     minOrderQtyKg: 50,
     inStock: true,
     featured: false,
-    imageUrl: 'https://images.unsplash.com/photo-1615485290382-441e4d049cb5?auto=format&fit=crop&w=800&q=80',
+    imageUrl: '/images/products/sd-6.jpg',
     essentialOilContent: 'N/A',
     moistureMax: '11.0%',
     culinaryUses: ['Ragi Porridge', 'Flatbreads & Roti', 'Millet Dosa & Idli', 'Health Mixes'],
@@ -878,7 +922,7 @@ export const INITIAL_PRODUCTS: SpiceProduct[] = [
     minOrderQtyKg: 100,
     inStock: true,
     featured: false,
-    imageUrl: 'https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?auto=format&fit=crop&w=800&q=80',
+    imageUrl: '/images/products/sd-7.jpg',
     essentialOilContent: 'N/A',
     moistureMax: '11.5%',
     culinaryUses: ['Chakki Atta Milling', 'Artisan Bakery', 'Pasta & Semolina Production', 'Cracked Wheat Porridge'],
@@ -908,7 +952,7 @@ export const INITIAL_PRODUCTS: SpiceProduct[] = [
     minOrderQtyKg: 5,
     inStock: true,
     featured: true,
-    imageUrl: 'https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=800&q=80',
+    imageUrl: '/images/products/spec-1.jpg',
     essentialOilContent: '8.5% v/w',
     moistureMax: '9.0%',
     culinaryUses: ['Baking & Pastries', 'Cream Sauces', 'Gourmet Spice Blends', 'Beverages'],
@@ -934,7 +978,7 @@ export const INITIAL_PRODUCTS: SpiceProduct[] = [
     minOrderQtyKg: 10,
     inStock: true,
     featured: false,
-    imageUrl: 'https://images.unsplash.com/photo-1615485290382-441e4d049cb5?auto=format&fit=crop&w=800&q=80',
+    imageUrl: '/images/products/spec-2.jpg?v=2',
     essentialOilContent: 'High Purity Starch (>98%)',
     moistureMax: '8.0%',
     culinaryUses: ['Clear Soups & Glazes', 'Baby Food & Convalescent Diet', 'Gluten-Free Baking', 'Confectionery'],
@@ -960,7 +1004,7 @@ export const INITIAL_PRODUCTS: SpiceProduct[] = [
     minOrderQtyKg: 15,
     inStock: true,
     featured: false,
-    imageUrl: 'https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=800&q=80',
+    imageUrl: '/images/products/spec-3.jpg',
     essentialOilContent: 'Natural Citric & Tartaric Acid',
     moistureMax: '9.0%',
     culinaryUses: ['Chaat Seasonings', 'Samosa Fillings', 'Curry Souring', 'Marinades & Pickles'],
@@ -986,7 +1030,7 @@ export const INITIAL_PRODUCTS: SpiceProduct[] = [
     minOrderQtyKg: 10,
     inStock: true,
     featured: true,
-    imageUrl: 'https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=800&q=80',
+    imageUrl: '/images/products/spec-4.jpg',
     essentialOilContent: 'High Dietary Fiber & Prebiotics',
     moistureMax: '7.0%',
     culinaryUses: ['Vegan Pulled Pork & Burgers', 'Curries & Stir Fries', 'Gluten-Free Flour Additive'],
@@ -1012,7 +1056,7 @@ export const INITIAL_PRODUCTS: SpiceProduct[] = [
     minOrderQtyKg: 25,
     inStock: true,
     featured: false,
-    imageUrl: 'https://images.unsplash.com/photo-1615485290382-441e4d049cb5?auto=format&fit=crop&w=800&q=80',
+    imageUrl: '/images/products/spec-5.jpg',
     essentialOilContent: 'High Tartaric Acid Profile',
     moistureMax: '14.0%',
     culinaryUses: ['Pad Thai & Asian Sauces', 'Rasam & Sambar', 'Tamarind Chutney', 'BBQ Marinades'],
@@ -1038,7 +1082,7 @@ export const INITIAL_PRODUCTS: SpiceProduct[] = [
     minOrderQtyKg: 10,
     inStock: true,
     featured: true,
-    imageUrl: 'https://images.unsplash.com/photo-1615485290382-441e4d049cb5?auto=format&fit=crop&w=800&q=80',
+    imageUrl: '/images/products/spec-6.jpg?v=2',
     essentialOilContent: 'High Prebiotic Starch',
     moistureMax: '6.5%',
     culinaryUses: ['Infant Porridge & Baby Food', 'Gluten-Free Baking Flour', 'Smoothie Booster', 'Digestive Health Drinks'],
@@ -1064,7 +1108,7 @@ export const INITIAL_PRODUCTS: SpiceProduct[] = [
     minOrderQtyKg: 20,
     inStock: true,
     featured: false,
-    imageUrl: 'https://images.unsplash.com/photo-1615485290382-441e4d049cb5?auto=format&fit=crop&w=800&q=80',
+    imageUrl: '/images/products/spec-7.jpg',
     essentialOilContent: 'Concentrated Allicin Extract',
     moistureMax: '6.0%',
     culinaryUses: ['Snack Seasonings', 'Meat Rubs', 'Sauces & Dressings', 'Instant Soups'],
@@ -1090,7 +1134,7 @@ export const INITIAL_PRODUCTS: SpiceProduct[] = [
     minOrderQtyKg: 20,
     inStock: true,
     featured: false,
-    imageUrl: 'https://images.unsplash.com/photo-1615485290382-441e4d049cb5?auto=format&fit=crop&w=800&q=80',
+    imageUrl: '/images/products/spec-8.jpg?v=2',
     essentialOilContent: 'Natural Sulfur Compounds',
     moistureMax: '6.0%',
     culinaryUses: ['Dry Seasoning Mixes', 'Gravies & Sauces', 'Snack Dusting', 'Burger Patties'],
@@ -1116,7 +1160,7 @@ export const INITIAL_PRODUCTS: SpiceProduct[] = [
     minOrderQtyKg: 10,
     inStock: true,
     featured: true,
-    imageUrl: 'https://images.unsplash.com/photo-1615485290382-441e4d049cb5?auto=format&fit=crop&w=800&q=80',
+    imageUrl: '/images/products/spec-9.jpg',
     essentialOilContent: '2.5% v/w Gingerols',
     moistureMax: '8.5%',
     culinaryUses: ['Gingerbread & Cookies', 'Herbal Teas', 'Curry Pastes', 'Health Tonics'],
@@ -1138,7 +1182,7 @@ export const INITIAL_CERTIFICATES: Certificate[] = [
     scope: 'Export Grade Food Processing & Hygiene Standards',
     verificationUrl: 'https://www.iso.org/standards/iso-22000',
     status: 'Active',
-    certificateImageUrl: 'https://images.unsplash.com/photo-1607344645866-009c320c5ab8?auto=format&fit=crop&w=1200&q=85'
+    certificateImageUrl: '/images/certificates/cert-iso.svg'
   },
   {
     id: 'cert-2',
@@ -1152,7 +1196,7 @@ export const INITIAL_CERTIFICATES: Certificate[] = [
     scope: 'Critical Control Point Safety and Purity Monitoring',
     verificationUrl: 'https://www.sgs.com/en/services/haccp-certification',
     status: 'Verified',
-    certificateImageUrl: 'https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=1200&q=85'
+    certificateImageUrl: '/images/certificates/cert-haccp.svg'
   },
   {
     id: 'cert-3',
@@ -1166,7 +1210,7 @@ export const INITIAL_CERTIFICATES: Certificate[] = [
     scope: 'Export Quality & Phytosanitary Compliance',
     verificationUrl: 'http://www.indianspices.com',
     status: 'Active',
-    certificateImageUrl: 'https://images.unsplash.com/photo-1450133064473-71024230f91b?auto=format&fit=crop&w=1200&q=85'
+    certificateImageUrl: '/images/certificates/cert-spices-board.svg'
   },
   {
     id: 'cert-4',
@@ -1180,7 +1224,7 @@ export const INITIAL_CERTIFICATES: Certificate[] = [
     scope: 'Halal Export Compliance for Middle East and Global Markets',
     verificationUrl: 'https://halaloffice.com',
     status: 'Active',
-    certificateImageUrl: 'https://images.unsplash.com/photo-1618042164219-62c820f10723?auto=format&fit=crop&w=1200&q=85'
+    certificateImageUrl: '/images/certificates/cert-halal.svg'
   },
   {
     id: 'cert-5',
@@ -1194,7 +1238,7 @@ export const INITIAL_CERTIFICATES: Certificate[] = [
     scope: 'Hygienic Processing & Traceable Packing Protocols',
     verificationUrl: 'https://www.tuvsud.com',
     status: 'Annual Audit Passed',
-    certificateImageUrl: 'https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=1200&q=85'
+    certificateImageUrl: '/images/certificates/cert-gmp.svg'
   }
 ];
 
@@ -1216,11 +1260,11 @@ Spices lose volatile essential oils when exposed to light, oxygen, and humidity.
 - **Export-Grade Durability**: Built to withstand maritime container transit across continents.
 
 From transparent standup pouches to PET and glass jars, Richmount ensures India's finest spices arrive with garden-fresh potency.`,
-    coverImage: 'https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=1200&q=80',
+    coverImage: '/images/categories/spices-herbs.jpg',
     author: {
       name: 'Richmount Quality Team',
       role: 'Export & Quality Lead',
-      avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80',
+      avatar: '/images/avatars/avatar-2.svg',
       email: 'quality@richmountexim.com'
     },
     date: '2026-08-20',
@@ -1230,6 +1274,7 @@ From transparent standup pouches to PET and glass jars, Richmount ensures India'
     likes: 54,
     views: 1420,
     isRecipe: false,
+    status: 'published',
     comments: [
       {
         id: 'c-1',
@@ -1237,7 +1282,7 @@ From transparent standup pouches to PET and glass jars, Richmount ensures India'
         authorName: 'David Miller',
         authorEmail: 'david@spiceimport.eu',
         authorRole: 'customer',
-        authorAvatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80',
+        authorAvatar: '/images/avatars/avatar-5.svg',
         content: 'The standup pouch packaging retained the vibrant color of Kashmiri Chilli and Turmeric during our sample container shipment to Rotterdam.',
         createdAt: '2026-08-22',
         likes: 6,
@@ -1251,11 +1296,11 @@ From transparent standup pouches to PET and glass jars, Richmount ensures India'
     slug: 'authentic-royal-malabar-biryani-recipe',
     excerpt: 'A celebratory heritage biryani pairing aged Basmati Rice with Richmount Biryani Mix, green cardamom, and whole cinnamon sticks.',
     content: `Experience the richness of India with this time-honored slow-cooked Dum Biryani. The combination of pure whole spices, Richmount Biryani Mix Powder, and aged long-grain basmati creates an unforgettable aroma.`,
-    coverImage: 'https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=1200&q=80',
+    coverImage: '/images/products/sp-4.jpg?v=2',
     author: {
       name: 'Master Chef Tariq',
       role: 'Culinary Specialist',
-      avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=80',
+      avatar: '/images/avatars/avatar-3.svg',
       email: 'culinary@richmountexim.com'
     },
     date: '2026-08-25',
@@ -1291,6 +1336,52 @@ From transparent standup pouches to PET and glass jars, Richmount ensures India'
       'Gently fluff and serve steaming hot with raita and pickle.'
     ],
     spiceNotes: 'Richmount Biryani Mix balances sweet mace, cinnamon, and warm cardamom without requiring artificial flavor enhancers.',
+    status: 'published',
+    comments: []
+  },
+  {
+    id: 'blog-3',
+    title: 'Golden Turmeric Latte (Haldi Doodh) with Kerala Cardamom & Black Pepper',
+    slug: 'golden-turmeric-latte-haldi-doodh-recipe',
+    excerpt: 'A soothing immunity-boosting Ayurvedic recipe maximizing curcumin absorption through whole black pepper piperine.',
+    content: `A time-tested immunity elixir handed down across generations. Richmount Alleppey Turmeric is rich in 5%+ curcumin content. When paired with crushed black pepper, bioavailability increases dramatically.`,
+    coverImage: '/images/products/sp-3.jpg',
+    author: {
+      name: 'Elena Rostova',
+      role: 'Organic Food Blogger & Community Chef',
+      avatar: '/images/avatars/avatar-4.svg',
+      email: 'elena.rostova@community.org'
+    },
+    date: '2026-09-02',
+    readTime: '4 min read',
+    category: 'Health & Wellness',
+    tags: ['Turmeric', 'Ayurveda', 'Cardamom', 'Immunity Boost', 'Black Pepper'],
+    likes: 18,
+    views: 310,
+    isRecipe: true,
+    status: 'pending',
+    submittedByUserId: 'usr-4',
+    submittedAt: '2026-09-02T10:30:00Z',
+    prepTime: '5 mins',
+    cookTime: '10 mins',
+    servings: '2 Cups',
+    difficulty: 'Easy',
+    ingredients: [
+      '2 cups Almond or Whole Milk',
+      '1 tsp Richmount Alleppey Turmeric Powder (High Curcumin)',
+      '1/4 tsp Richmount Tellicherry Black Pepper Powder (Freshly ground)',
+      '2 pods Richmount Green Cardamom (lightly crushed)',
+      '1/2 inch fresh ginger or 1/2 tsp Richmount Ginger Powder',
+      '1 tbsp Wild Forest Raw Honey or Maple Syrup'
+    ],
+    instructions: [
+      'In a small saucepan, gently warm the milk over medium-low heat.',
+      'Whisk in Richmount Turmeric Powder, black pepper, crushed cardamom, and ginger.',
+      'Simmer gently for 6-8 minutes without boiling, allowing the flavors to infuse.',
+      'Strain through a fine mesh strainer into two mugs.',
+      'Stir in raw honey and sprinkle with a pinch of freshly grated cardamom on top.'
+    ],
+    spiceNotes: 'The piperine in Richmount Black Pepper increases curcumin bioavailability by up to 2000%.',
     comments: []
   }
 ];
@@ -1462,3 +1553,602 @@ export const INITIAL_ANALYTICS = {
     { term: 'basmati rice fcl container loading', count: 190 }
   ]
 };
+
+export const INITIAL_CHAT_SESSIONS: ChatSession[] = [
+  {
+    id: 'chat-sess-1',
+    contactIdentifier: 'albert.schmidt@bavaria-spices.de',
+    customerName: 'Albert Schmidt',
+    customerEmail: 'albert.schmidt@bavaria-spices.de',
+    customerPhone: '+49 89 2441 5820',
+    customerCompany: 'Bavaria Bio Gewürze GmbH',
+    customerCountry: 'Germany',
+    status: 'open',
+    priority: 'high',
+    tags: ['VIP Buyer', 'High Curcumin', 'EU Compliance', 'Export Quotation'],
+    adminNotes: 'Requested 5 MT Alleppey Turmeric Finger with 5.5%+ curcumin COA. Ready to issue LC upon spec verification.',
+    assignedAgent: 'Export Lead',
+    createdAt: '2026-09-02T10:15:00.000Z',
+    updatedAt: '2026-09-04T08:30:00.000Z',
+    lastMessageText: 'Could you please confirm the latest ethylene oxide (ETO) testing certificate and lead time for Hamburg port?',
+    lastMessageTime: '2026-09-04T08:30:00.000Z',
+    unreadAdminCount: 1,
+    unreadCustomerCount: 0
+  },
+  {
+    id: 'chat-sess-2',
+    contactIdentifier: '+971 50 892 4133',
+    customerName: 'Tariq Al-Mansoor',
+    customerEmail: 'tariq@gulfspicecorp.ae',
+    customerPhone: '+971 50 892 4133',
+    customerCompany: 'Gulf Spice Trading LLC',
+    customerCountry: 'UAE',
+    status: 'pending',
+    priority: 'urgent',
+    tags: ['Cardamom', 'Basmati Rice', 'Jebel Ali Port', 'Sample Request'],
+    adminNotes: 'Sample courier dispatch scheduled via DHL. Tracking sent.',
+    assignedAgent: 'Richmount Admin',
+    createdAt: '2026-09-01T14:20:00.000Z',
+    updatedAt: '2026-09-03T16:45:00.000Z',
+    lastMessageText: 'We received the 8mm Bold Cardamom samples. The aroma is outstanding. Please send formal FOB quotation for 2 x 20ft FCL.',
+    lastMessageTime: '2026-09-03T16:45:00.000Z',
+    unreadAdminCount: 0,
+    unreadCustomerCount: 0
+  },
+  {
+    id: 'chat-sess-3',
+    contactIdentifier: 'contact@zenithorganics.co.uk',
+    customerName: 'Eleanor Vance',
+    customerEmail: 'contact@zenithorganics.co.uk',
+    customerPhone: '+44 20 7946 0912',
+    customerCompany: 'Zenith Botanicals UK',
+    customerCountry: 'United Kingdom',
+    status: 'resolved',
+    priority: 'normal',
+    tags: ['Private Label', 'Standup Pouches', 'Organic Herbs'],
+    adminNotes: 'Private label OEM mockups approved. First batch 10,000 pouches in production.',
+    assignedAgent: 'Culinary Master',
+    createdAt: '2026-08-28T09:00:00.000Z',
+    updatedAt: '2026-09-02T11:10:00.000Z',
+    lastMessageText: 'Thank you for the detailed packaging die-lines and barcode compliance guide. Everything is cleared with our retail team.',
+    lastMessageTime: '2026-09-02T11:10:00.000Z',
+    unreadAdminCount: 0,
+    unreadCustomerCount: 0
+  }
+];
+
+export const INITIAL_CHAT_MESSAGES: ChatMessage[] = [
+  // Session 1 messages
+  {
+    id: 'msg-101',
+    sessionId: 'chat-sess-1',
+    sender: 'customer',
+    senderName: 'Albert Schmidt',
+    message: 'Hello Richmount Export Desk! We are looking to import 5 Metric Tons of premium Alleppey Turmeric Finger with minimum 5.5% curcumin content.',
+    timestamp: '2026-09-02T10:15:00.000Z',
+    read: true
+  },
+  {
+    id: 'msg-102',
+    sessionId: 'chat-sess-1',
+    sender: 'admin',
+    senderName: 'Export Lead',
+    senderAvatar: '/images/avatars/avatar-2.svg',
+    message: 'Greetings Mr. Schmidt! Thank you for reaching out to Richmount Spices. Our current harvest batch tested at 5.72% Curcumin with strict EU-standard steam sterilization and zero ETO residue.',
+    timestamp: '2026-09-02T10:35:00.000Z',
+    read: true
+  },
+  {
+    id: 'msg-103',
+    sessionId: 'chat-sess-1',
+    sender: 'customer',
+    senderName: 'Albert Schmidt',
+    message: 'Could you please confirm the latest ethylene oxide (ETO) testing certificate and lead time for Hamburg port?',
+    timestamp: '2026-09-04T08:30:00.000Z',
+    read: false
+  },
+
+  // Session 2 messages
+  {
+    id: 'msg-201',
+    sessionId: 'chat-sess-2',
+    sender: 'customer',
+    senderName: 'Tariq Al-Mansoor',
+    message: 'Peace be upon you. We need urgent air-freight samples for 8mm Green Cardamom Extra Bold to Dubai.',
+    timestamp: '2026-09-01T14:20:00.000Z',
+    read: true
+  },
+  {
+    id: 'msg-202',
+    sessionId: 'chat-sess-2',
+    sender: 'admin',
+    senderName: 'Richmount Admin',
+    senderAvatar: '/images/avatars/avatar-1.svg',
+    message: 'Wa alaikum assalam Mr. Tariq. 500g sample pack dispatched via DHL Express with Phytosanitary and Spice Board certification.',
+    timestamp: '2026-09-01T16:00:00.000Z',
+    read: true
+  },
+  {
+    id: 'msg-203',
+    sessionId: 'chat-sess-2',
+    sender: 'customer',
+    senderName: 'Tariq Al-Mansoor',
+    message: 'We received the 8mm Bold Cardamom samples. The aroma is outstanding. Please send formal FOB quotation for 2 x 20ft FCL.',
+    timestamp: '2026-09-03T16:45:00.000Z',
+    read: true
+  },
+
+  // Session 3 messages
+  {
+    id: 'msg-301',
+    sessionId: 'chat-sess-3',
+    sender: 'customer',
+    senderName: 'Eleanor Vance',
+    message: 'Hi there, do you support custom private-label standup nitrogen-flushed pouches for 100g organic black pepper and turmeric?',
+    timestamp: '2026-08-28T09:00:00.000Z',
+    read: true
+  },
+  {
+    id: 'msg-302',
+    sessionId: 'chat-sess-3',
+    sender: 'admin',
+    senderName: 'Culinary Master',
+    senderAvatar: '/images/avatars/avatar-3.svg',
+    message: 'Hello Eleanor! Yes, we provide full OEM turn-key private labeling with matte kraft paper or PET window pouches including multi-language nutritional panels.',
+    timestamp: '2026-08-28T10:15:00.000Z',
+    read: true
+  },
+  {
+    id: 'msg-303',
+    sessionId: 'chat-sess-3',
+    sender: 'customer',
+    senderName: 'Eleanor Vance',
+    message: 'Thank you for the detailed packaging die-lines and barcode compliance guide. Everything is cleared with our retail team.',
+    timestamp: '2026-09-02T11:10:00.000Z',
+    read: true
+  }
+];
+
+export const INITIAL_COMPANY_SETTINGS: CompanySettings = {
+  companyName: 'Rich Mount Metallic & Allied Exporters Private Limited',
+  tagline: 'Pure | Natural | Premium. Sourced with Care, Delivered with Trust.',
+  logoUrl: DEFAULT_LOGO_URL,
+  exportEmail: 'export@richmountexim.com',
+  salesEmail: 'trade@richmountexim.com',
+  infoEmail: 'info@richmountexim.com',
+  websiteUrl: 'www.richmountexim.com',
+  googleMapsUrl: 'https://maps.google.com/?q=Kadakkarappally,+Alappuzha,+Kerala+688529',
+  phone: '+91 484 298 4500',
+  whatsapp: '+91 94470 12345',
+  address: 'XI/434-C, Kadakkarappally, Alappuzha, Kerala – 688529, India',
+  gstin: '32AAACR8841Q1Z6',
+  iecCode: '0519087421',
+  spicesBoardRegNo: 'SB/EX/REG/2021/8940',
+  defaultLoadingPort: 'Cochin Port (INCOK) / Mundra Port (INMUN)',
+  defaultPaymentTerms: '30% Advance T/T upon Proforma confirmation, 70% against Scanned Bill of Lading & Inspection Certificate',
+  currency: 'USD ($)'
+};
+
+export const INITIAL_SOCIAL_LINKS: SocialLink[] = [
+  {
+    id: 'soc-linkedin',
+    platform: 'linkedin',
+    label: 'LinkedIn',
+    url: 'https://linkedin.com/company/richmountexim',
+    enabled: true,
+    sortOrder: 1
+  },
+  {
+    id: 'soc-twitter',
+    platform: 'twitter',
+    label: 'X (Twitter)',
+    url: 'https://x.com/richmountexim',
+    enabled: true,
+    sortOrder: 2
+  },
+  {
+    id: 'soc-instagram',
+    platform: 'instagram',
+    label: 'Instagram',
+    url: 'https://instagram.com/richmountexim',
+    enabled: true,
+    sortOrder: 3
+  },
+  {
+    id: 'soc-youtube',
+    platform: 'youtube',
+    label: 'YouTube',
+    url: 'https://youtube.com/@richmountexim',
+    enabled: true,
+    sortOrder: 4
+  },
+  {
+    id: 'soc-facebook',
+    platform: 'facebook',
+    label: 'Facebook',
+    url: 'https://facebook.com/richmountexim',
+    enabled: true,
+    sortOrder: 5
+  },
+  {
+    id: 'soc-whatsapp',
+    platform: 'whatsapp',
+    label: 'WhatsApp',
+    url: 'https://wa.me/919447012345',
+    enabled: true,
+    sortOrder: 6
+  }
+];
+
+export const INITIAL_SITE_VISIBILITY: SiteVisibility = {
+  heroBanner: true,
+  categoriesSection: true,
+  productShowcase: true,
+  whyRichmount: true,
+  ourStories: true,
+  getInTouch: true,
+  certificatesBanner: true,
+  otherVentures: true,
+  socialMediaIcons: true,
+  liveChatWidget: true,
+  askForQuotation: true,
+  teamSection: true,
+  navAbout: true,
+  navProducts: true,
+  navCareer: true,
+  navBlog: true,
+  navFaq: true
+};
+
+export const INITIAL_SITE_CONTENT: SiteContent = {
+  whyRichmountTitle: 'Why Choose Richmount?',
+  whyRichmountSubtitle:
+    'We combine traditional Indian agricultural sourcing with modern food-safety processing and international packaging standards to deliver consistent export excellence.',
+  whyRichmountPillars: [
+    {
+      id: 'wr-1',
+      icon: 'Award',
+      title: 'Export Grade Quality',
+      desc: 'Handpicked raw spices, pulses, rice, and specialty powders from premier agricultural belts tested to global benchmarks.',
+      stat: '100%',
+      statLabel: 'Batch Tested',
+      badge: 'ISO 22000',
+      enabled: true
+    },
+    {
+      id: 'wr-2',
+      icon: 'Package',
+      title: 'International Packaging Standards',
+      desc: 'Moisture-proof transparent standup pouches, PET/glass jars, HDPE containers, and bulk multi-wall sacks.',
+      stat: '8+ Formats',
+      statLabel: 'Retail & Bulk',
+      badge: 'Freshness Locked',
+      enabled: true
+    },
+    {
+      id: 'wr-3',
+      icon: 'Layers',
+      title: 'Private Label Solutions',
+      desc: 'Complete OEM branding, custom formulation, barcode compliance, and nutrition printing for international supermarkets.',
+      stat: 'Custom OEM',
+      statLabel: 'Turnkey Setup',
+      badge: 'Private Label',
+      enabled: true
+    },
+    {
+      id: 'wr-4',
+      icon: 'Truck',
+      title: 'Global Logistics Support',
+      desc: 'Seamless ocean freight (FCL / LCL) and air cargo forwarding with shrink-wrapped wooden pallets from Cochin & Indian ports.',
+      stat: 'Worldwide',
+      statLabel: 'Freight Network',
+      badge: 'FCL & LCL',
+      enabled: true
+    },
+    {
+      id: 'wr-5',
+      icon: 'Boxes',
+      title: 'Bulk & Retail Packing Options',
+      desc: 'Flexible quantities ranging from 100g, 250g, and 500g retail consumer pouches up to 25kg and 50kg wholesale bulk sacks.',
+      stat: 'Flexible',
+      statLabel: 'MOQ & Sizing',
+      badge: 'Custom Packs',
+      enabled: true
+    },
+    {
+      id: 'wr-6',
+      icon: 'Factory',
+      title: 'Consistent Supply Chain',
+      desc: 'Direct farmer cooperatives and state-of-the-art cleanroom milling ensure year-round availability and steady pricing.',
+      stat: '365 Days',
+      statLabel: 'Supply Assurance',
+      badge: 'Direct Sourcing',
+      enabled: true
+    },
+    {
+      id: 'wr-7',
+      icon: 'SearchCheck',
+      title: 'Quality Inspection & Documentation',
+      desc: 'Every consignment includes full COA, Phytosanitary certificates, Spices Board clearance, and Halal compliance.',
+      stat: 'Zero',
+      statLabel: 'Customs Friction',
+      badge: 'Full Docs',
+      enabled: true
+    },
+    {
+      id: 'wr-8',
+      icon: 'Leaf',
+      title: 'Sustainable Sourcing',
+      desc: 'Ethical partnerships with Indian agricultural growers fostering soil conservation and community prosperity.',
+      stat: 'Pure &',
+      statLabel: 'Natural Ethos',
+      badge: 'Eco-Ethical',
+      enabled: true
+    }
+  ],
+  storiesTitle: 'Our Stories & Farm Origins',
+  storiesSubtitle:
+    'Step into the fragrant plantations where centuries of agricultural heritage meet modern purity science.',
+  stories: [
+    {
+      id: 'st-1',
+      title: 'The Guardians of Ceylon Cinnamon: A 70-Year Family Legacy',
+      excerpt:
+        'In the lush red loam soils of Galle and Matara, peeling true cinnamon quills is a sacred generational craft done by hand.',
+      image: '/images/products/sp-2.jpg',
+      tag: 'Heritage & Origins',
+      author: 'Estate Master Senaka Perera',
+      readTime: '5 min read',
+      enabled: true
+    },
+    {
+      id: 'st-2',
+      title: 'Ethical Agroforestry in the Western Ghats: Protecting Biodiversity',
+      excerpt:
+        'How multi-layered polyculture canopies provide sanctuary for endangered hornbills while nurturing world-class Malabar black peppercorns.',
+      image: '/images/banners/kerala-plantation.jpg',
+      tag: 'Sustainability',
+      author: 'Richmount Ecology Desk',
+      readTime: '7 min read',
+      enabled: true
+    },
+    {
+      id: 'st-3',
+      title: 'Pampore Plateau: The High-Altitude Saffron Blossom Harvest',
+      excerpt:
+        'At dawn in late autumn, purple Crocus flowers bloom across Kashmir. Discover why hand-separating Mogra stigmas demands absolute precision.',
+      image: '/images/products/sp-1.jpg',
+      tag: 'Harvest Chronicles',
+      author: 'Chef Tariq Al-Mansoor',
+      readTime: '4 min read',
+      enabled: true
+    }
+  ],
+  milestones: [
+    {
+      id: 'm-1',
+      year: '1998',
+      title: 'Roots in Alappuzha Spice Coast',
+      description:
+        'Founded direct agricultural partnerships with heirloom cardamom and pepper estates in Kerala.',
+      location: 'Alappuzha, Kerala',
+      imageUrl: '/images/banners/kerala-plantation.jpg',
+      enabled: true
+    },
+    {
+      id: 'm-2',
+      year: '2012',
+      title: 'Modern Cryogenic Grinding Facility',
+      description:
+        'Commissioned clean-room low-temperature grinding and nitrogen-flush packaging for peak volatile oil preservation.',
+      location: 'Cochin Port SEZ',
+      imageUrl: '/images/categories/cat-spices.jpg',
+      enabled: true
+    },
+    {
+      id: 'm-3',
+      year: '2019',
+      title: 'ISO 22000, HACCP & Spices Board Excellence',
+      description:
+        'Achieved international export quality certifications opening direct container pipelines to Europe, MENA & North America.',
+      location: 'Global Operations',
+      imageUrl: '/images/categories/cat-pulses.jpg',
+      enabled: true
+    },
+    {
+      id: 'm-4',
+      year: '2026',
+      title: 'Global Turnkey Private Label & Bulk Exporter',
+      description:
+        'Supplying 38+ countries with 34+ certified spice, pulse, rice, and specialty food SKUs.',
+      location: 'Worldwide Delivery',
+      imageUrl: '/images/categories/cat-rice.jpg',
+      enabled: true
+    }
+  ],
+  sourcingStats: {
+    totalPartnerFarms: 420,
+    countriesExported: 38,
+    annualMetricTons: '4,800+ MT',
+    directFarmersSupported: 1250
+  },
+  teamMembers: [
+    {
+      id: 'tm-1',
+      name: 'Richmount Executive Desk',
+      role: 'Managing Director & Global Trade Head',
+      bio: '25+ years building direct Indian farm-to-port export pipelines across Europe, GCC, and North America.',
+      avatar: '/images/avatars/avatar-1.svg',
+      enabled: true
+    },
+    {
+      id: 'tm-2',
+      name: 'Rajesh Kumar',
+      role: 'Senior Export Manager — MENA & EU',
+      bio: 'Leads international buyer partnerships, FCL/LCL container logistics, and custom OEM private-label programs.',
+      avatar: '/images/avatars/avatar-2.svg',
+      enabled: true
+    },
+    {
+      id: 'tm-3',
+      name: 'Dr. Ananya Nair',
+      role: 'Chief Agronomist & Quality Assurance Lead',
+      bio: 'Heads HPLC essential oil analysis, ISO 22000 / HACCP food safety audits, and Spices Board compliance.',
+      avatar: '/images/avatars/avatar-4.svg',
+      enabled: true
+    },
+    {
+      id: 'tm-4',
+      name: 'Vikram Singh',
+      role: 'Container Logistics & Documentation Head',
+      bio: 'Coordinates phytosanitary clearances, Cochin & Mundra port dispatches, and moisture-locked export packing.',
+      avatar: '/images/avatars/avatar-3.svg',
+      enabled: true
+    }
+  ],
+  otherVentures: [
+    {
+      id: 'ven-1',
+      name: 'Richmount Agro Logistics',
+      tagline: 'Global Agricultural Freight & Container Logistics',
+      url: 'https://richmountexim.com',
+      description:
+        'Dedicated multi-modal container shipping ensuring zero moisture and timely global delivery.',
+      category: 'Global Supply Chain',
+      enabled: true
+    },
+    {
+      id: 'ven-2',
+      name: 'Richmount Private Label Atelier',
+      tagline: 'Custom Blending, Packaging & Barcode Solutions',
+      url: 'https://richmountexim.com',
+      description:
+        'Turnkey private label solutions for international supermarkets, distributors, and HoReCa brands.',
+      category: 'Packaging & OEM',
+      enabled: true
+    }
+  ]
+};
+
+export const INITIAL_ADMIN_ACCOUNTS: AdminAccount[] = [
+  {
+    id: 'adm-1',
+    userId: 'superadmin',
+    name: 'Richmount Super Admin',
+    email: 'admin@richmountexim.com',
+    role: 'super_admin',
+    title: 'Managing Director & Global Head',
+    avatar: '/images/avatars/avatar-1.svg',
+    lastLogin: '2026-09-04 10:20 AM',
+    active: true
+  },
+  {
+    id: 'adm-2',
+    userId: 'rajesh.export',
+    name: 'Rajesh Kumar',
+    email: 'rajesh.exim@richmountexim.com',
+    role: 'export_manager',
+    title: 'Senior Exim Trader & Middle East Desk',
+    avatar: '/images/avatars/avatar-2.svg',
+    lastLogin: '2026-09-04 09:45 AM',
+    active: true
+  },
+  {
+    id: 'adm-3',
+    userId: 'ananya.qa',
+    name: 'Dr. Ananya Nair',
+    email: 'ananya.qa@richmountexim.com',
+    role: 'super_admin',
+    title: 'Chief Agronomist & Laboratory Lead',
+    avatar: '/images/avatars/avatar-4.svg',
+    lastLogin: '2026-09-03 04:15 PM',
+    active: true
+  },
+  {
+    id: 'adm-4',
+    userId: 'vikram.logistics',
+    name: 'Vikram Singh',
+    email: 'vikram.shipping@richmountexim.com',
+    role: 'export_manager',
+    title: 'Container Logistics & Customs Lead',
+    avatar: '/images/avatars/avatar-3.svg',
+    lastLogin: '2026-09-02 02:30 PM',
+    active: true
+  }
+];
+
+export const INITIAL_PUSH_NOTIFICATIONS: PushNotification[] = [
+  {
+    id: 'notif-1',
+    title: '🌿 New Season 8mm Bold Cardamom Harvest Dispatched',
+    body: 'Fresh autumn crop from Idukki estates now ready with HPLC essential oil report (8.2% v/w). Book 20ft / 40ft container allocations now.',
+    category: 'Harvest Alert',
+    targetAudience: 'All Buyers & Importers',
+    actionUrl: '#products',
+    priority: 'High',
+    sentAt: '2026-09-03 14:30',
+    sentBy: 'Rajesh Kumar (Senior Exim Trader)',
+    deliveredCount: 1420,
+    clickRate: '34.8%',
+    status: 'Sent'
+  },
+  {
+    id: 'notif-2',
+    title: '🚢 Reduced Sea-Freight Surcharge for Cochin to Jebel Ali & Rotterdam',
+    body: 'Special consolidated LCL and FCL reefer shipping slots available for European and Gulf ports for September dispatches.',
+    category: 'Freight Discount',
+    targetAudience: 'VIP Importers',
+    actionUrl: '#contact',
+    priority: 'Normal',
+    sentAt: '2026-09-01 11:00',
+    sentBy: 'Vikram Singh (Logistics Lead)',
+    deliveredCount: 485,
+    clickRate: '42.1%',
+    status: 'Sent'
+  },
+  {
+    id: 'notif-3',
+    title: '🏆 BRCGS Issue 9 Grade AA Accreditation Renewed',
+    body: 'Our state-of-the-art spice cleaning and standup pouch packing facility has passed annual GFSI compliance audit with zero non-conformances.',
+    category: 'Quality Cert Broadcast',
+    targetAudience: 'All Buyers & Importers',
+    actionUrl: '#certificates',
+    priority: 'Normal',
+    sentAt: '2026-08-25 09:15',
+    sentBy: 'Dr. Ananya Nair (QA Head)',
+    deliveredCount: 2310,
+    clickRate: '28.5%',
+    status: 'Sent'
+  }
+];
+
+export const INITIAL_JOB_APPLICATIONS: JobApplication[] = [
+  {
+    id: 'app-1',
+    openingId: 'job-1',
+    openingTitle: 'International Export Sales Manager',
+    candidateName: 'Matthias Schneider',
+    email: 'm.schneider@foodtrade-berlin.de',
+    phone: '+49 171 892 4110',
+    linkedinUrl: 'https://linkedin.com/in/matthias-schneider-exim',
+    experienceYears: '6 years in agro-commodity exports (Europe & MENA)',
+    coverLetter: 'I have managed container export pipelines for spices and grains across DACH region. Enthusiastic about expanding Richmount direct wholesale accounts.',
+    appliedDate: '2026-09-02',
+    status: 'Shortlisted'
+  },
+  {
+    id: 'app-2',
+    openingId: 'job-2',
+    openingTitle: 'Food Safety & Quality Assurance Officer',
+    candidateName: 'Kavita Sundaram',
+    email: 'kavita.sundaram@gmail.com',
+    phone: '+91 98401 22934',
+    linkedinUrl: 'https://linkedin.com/in/kavita-sundaram-foodqa',
+    experienceYears: '4 years HPLC & GC-MS laboratory testing',
+    coverLetter: 'Experienced with Spices Board mandatory testing protocols and ISO 22000 audits.',
+    appliedDate: '2026-09-03',
+    status: 'Interview Scheduled'
+  }
+];
+
+

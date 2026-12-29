@@ -22,22 +22,26 @@ import { AdminDashboard } from './components/admin/AdminDashboard';
 import { QuotationModal } from './components/QuotationModal';
 import { CertificatesModal } from './components/CertificatesModal';
 import { SearchModal } from './components/SearchModal';
+import { ViewerAuthModal } from './components/ViewerAuthModal';
+import { ChatWidget } from './components/chat/ChatWidget';
 import { CheckCircle2, AlertCircle, Info, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 
 const MainLayout: React.FC = () => {
-  const { activePage, toasts, removeToast } = useApp();
+  const { activePage, toasts, removeToast, siteVisibility } = useApp();
 
   // Scroll to top on page switch
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, [activePage]);
 
+  const isAdmin = activePage === 'admin';
+
   return (
-    <div className="min-h-screen bg-[#FBFDF9] text-[#142419] flex flex-col justify-between selection:bg-[#76BD1F] selection:text-[#142419]">
+    <div className={`min-h-screen ${isAdmin ? 'bg-[#F4F7F5]' : 'bg-[#FBFDF9]'} text-[#142419] flex flex-col justify-between selection:bg-[#76BD1F] selection:text-[#142419]`}>
       
-      {/* Fixed Navigation Bar */}
-      <Navbar />
+      {/* Fixed Navigation Bar - Hidden in Admin Panel */}
+      {!isAdmin && <Navbar />}
 
       {/* Main Dynamic View Content */}
       <main className="flex-1">
@@ -50,12 +54,12 @@ const MainLayout: React.FC = () => {
               exit={{ opacity: 0 }}
               transition={{ duration: 0.25 }}
             >
-              <HeroCarousel />
-              <CategoriesSection />
-              <ProductShowcase />
-              <WhyRichmount />
-              <OurStoriesSection />
-              <GetInTouchSection />
+              {siteVisibility.heroBanner && <HeroCarousel />}
+              {siteVisibility.categoriesSection && <CategoriesSection />}
+              {siteVisibility.productShowcase && <ProductShowcase />}
+              {siteVisibility.whyRichmount && <WhyRichmount />}
+              {siteVisibility.ourStories && <OurStoriesSection />}
+              {siteVisibility.getInTouch && <GetInTouchSection />}
             </motion.div>
           )}
 
@@ -173,13 +177,17 @@ const MainLayout: React.FC = () => {
         </AnimatePresence>
       </main>
 
-      {/* Global Footer */}
-      <Footer />
+      {/* Global Footer - Hidden in Admin Panel */}
+      {!isAdmin && <Footer />}
 
       {/* Global Modals */}
       <QuotationModal />
       <CertificatesModal />
       <SearchModal />
+      <ViewerAuthModal />
+
+      {/* Floating Live Chat & Customer Support Desk - Hidden in Admin Panel or when toggled off */}
+      {!isAdmin && siteVisibility.liveChatWidget && <ChatWidget />}
 
       {/* Global Floating Toast Notifications */}
       <div className="fixed bottom-5 right-5 z-50 space-y-2 max-w-sm w-full pointer-events-none">

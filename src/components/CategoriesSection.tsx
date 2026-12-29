@@ -86,8 +86,10 @@ export const CategoriesSection: React.FC = () => {
 
         {/* Modern Bento Category Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-6 sm:gap-7 items-stretch">
-          {categories.map((category: Category, index: number) => {
-            const colSpanClass = getCardLayout(index, categories.length);
+          {categories
+            .filter(cat => cat.visible !== false)
+            .map((category: Category, index: number, visibleList: Category[]) => {
+            const colSpanClass = getCardLayout(index, visibleList.length);
             const tagline = formatTagline(category.heroTag || category.subtitle);
             const productCount = products.filter(p => p.categoryId === category.id).length || category.productCount || 0;
             const indexFormatted = String(index + 1).padStart(2, '0');
@@ -124,7 +126,7 @@ export const CategoriesSection: React.FC = () => {
                 {/* Top Row: Category Index Pill & Live SKU Count */}
                 <div className="relative z-10 flex items-center justify-between">
                   <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-black/40 backdrop-blur-md border border-white/15 text-white text-xs font-mono font-medium shadow-xs">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#76BD1F] animate-pulse" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#76BD1F]" />
                     <span>{indexFormatted}</span>
                   </div>
 

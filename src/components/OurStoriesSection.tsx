@@ -1,49 +1,23 @@
 import React from 'react';
 import { motion } from 'motion/react';
-import { 
-  Sparkles, 
-  BookOpen, 
-  ArrowRight, 
-  HeartHandshake, 
-  Leaf, 
-  Globe2 
+import {
+  BookOpen,
+  ArrowRight,
+  HeartHandshake,
+  Leaf,
+  Globe2
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 
 export const OurStoriesSection: React.FC = () => {
-  const { setActivePage, setSelectedBlogPost, blogPosts } = useApp();
+  const { setActivePage, setSelectedBlogPost, blogPosts, siteContent } = useApp();
 
-  const storyItems = [
-    {
-      title: 'The Guardians of Ceylon Cinnamon: A 70-Year Family Legacy',
-      excerpt: 'In the lush red loam soils of Galle and Matara, peeling true cinnamon quills is a sacred generational craft done by hand.',
-      image: 'https://images.unsplash.com/photo-1509358271058-acd22cc93898?auto=format&fit=crop&w=800&q=80',
-      tag: 'Heritage & Origins',
-      author: 'Estate Master Senaka Perera',
-      readTime: '5 min read'
-    },
-    {
-      title: 'Ethical Agroforestry in the Western Ghats: Protecting Biodiversity',
-      excerpt: 'How multi-layered polyculture canopies provide sanctuary for endangered hornbills while nurturing world-class Malabar black peppercorns.',
-      image: 'https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=800&q=80',
-      tag: 'Sustainability',
-      author: 'Richmount Ecology Desk',
-      readTime: '7 min read'
-    },
-    {
-      title: 'Pampore Plateau: The High-Altitude Saffron Blossom Harvest',
-      excerpt: 'At dawn in late autumn, purple Crocus flowers bloom across Kashmir. Discover why hand-separating Mogra stigmas demands absolute precision.',
-      image: 'https://images.unsplash.com/photo-1601004890684-d8cbf643f5f2?auto=format&fit=crop&w=800&q=80',
-      tag: 'Harvest Chronicles',
-      author: 'Chef Tariq Al-Mansoor',
-      readTime: '4 min read'
-    }
-  ];
+  const storyItems = (siteContent.stories || []).filter(s => s.enabled);
+  if (storyItems.length === 0) return null;
 
   return (
     <section className="py-20 bg-white border-b border-[#DFEAE2]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
         {/* Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
           <div>
@@ -52,10 +26,10 @@ export const OurStoriesSection: React.FC = () => {
               Farm to Table Heritage
             </div>
             <h2 className="font-serif-title text-3xl sm:text-4xl font-bold text-[#142419] tracking-tight">
-              Our Stories & Farm Origins
+              {siteContent.storiesTitle || 'Our Stories & Farm Origins'}
             </h2>
             <p className="text-[#4B6353] text-sm sm:text-base mt-2 max-w-xl">
-              Step into the fragrant plantations where centuries of agricultural heritage meet modern purity science.
+              {siteContent.storiesSubtitle}
             </p>
           </div>
 
@@ -68,20 +42,22 @@ export const OurStoriesSection: React.FC = () => {
           </button>
         </div>
 
-        {/* Stories Card Grid */}
+        {/* Stories Card Grid (SQL-synced) */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {storyItems.map((story, idx) => (
             <motion.div
-              key={idx}
+              key={story.id}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: idx * 0.1 }}
               onClick={() => {
                 const matchedBlog = blogPosts[idx] || blogPosts[0];
-                setSelectedBlogPost(matchedBlog);
-                setActivePage('blog');
-                window.scrollTo({ top: 0, behavior: 'smooth' });
+                if (matchedBlog) {
+                  setSelectedBlogPost(matchedBlog);
+                  setActivePage('blog');
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }
               }}
               className="group bg-[#FBFDF9] rounded-2xl border border-[#DFEAE2] overflow-hidden hover:shadow-xl transition-all duration-300 cursor-pointer flex flex-col justify-between"
             >
@@ -130,7 +106,9 @@ export const OurStoriesSection: React.FC = () => {
           <div className="flex items-center gap-4 p-4 rounded-xl bg-[#F3F8F4] border border-[#DFEAE2]">
             <HeartHandshake className="w-8 h-8 text-[#007832] shrink-0" />
             <div>
-              <h4 className="text-sm font-bold text-[#142419]">Direct Farmer Partnerships</h4>
+              <h4 className="text-sm font-bold text-[#142419]">
+                {siteContent.sourcingStats.totalPartnerFarms}+ Direct Partner Farms
+              </h4>
               <p className="text-xs text-[#4B6353]">Guaranteed price premiums paid above market rates.</p>
             </div>
           </div>
@@ -138,7 +116,9 @@ export const OurStoriesSection: React.FC = () => {
           <div className="flex items-center gap-4 p-4 rounded-xl bg-[#F3F8F4] border border-[#DFEAE2]">
             <Leaf className="w-8 h-8 text-[#76BD1F] shrink-0" />
             <div>
-              <h4 className="text-sm font-bold text-[#142419]">100% Biodynamic Soils</h4>
+              <h4 className="text-sm font-bold text-[#142419]">
+                {siteContent.sourcingStats.annualMetricTons} Annual Export Capacity
+              </h4>
               <p className="text-xs text-[#4B6353]">Zero toxic synthetic pesticides or microplastic runoff.</p>
             </div>
           </div>
@@ -146,12 +126,13 @@ export const OurStoriesSection: React.FC = () => {
           <div className="flex items-center gap-4 p-4 rounded-xl bg-[#F3F8F4] border border-[#DFEAE2]">
             <Globe2 className="w-8 h-8 text-[#4A9A6B] shrink-0" />
             <div>
-              <h4 className="text-sm font-bold text-[#142419]">Complete Traceability</h4>
+              <h4 className="text-sm font-bold text-[#142419]">
+                {siteContent.sourcingStats.countriesExported}+ Countries Served
+              </h4>
               <p className="text-xs text-[#4B6353]">QR code verifiable lot numbers on every master bag.</p>
             </div>
           </div>
         </div>
-
       </div>
     </section>
   );

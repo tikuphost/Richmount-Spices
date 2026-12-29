@@ -228,27 +228,6 @@ export const ProductsCatalog: React.FC = () => {
                     className="w-full h-full object-cover group-hover:scale-106 transition-transform duration-500"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/20" />
-
-                  {/* Top Origin Tag */}
-                  <div className="absolute top-3.5 left-3.5">
-                    <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-medium bg-black/60 backdrop-blur-xs text-white border border-white/20">
-                      <MapPin className="w-3 h-3 text-[#76BD1F]" />
-                      {product.origin}
-                    </span>
-                  </div>
-
-                  {/* Certifications Badge */}
-                  <div className="absolute top-3.5 right-3.5">
-                    <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-bold bg-[#007832] text-white shadow-xs">
-                      {product.grade}
-                    </span>
-                  </div>
-
-                  {/* Heat scale */}
-                  <div className="absolute bottom-3 left-3 flex items-center gap-1 text-white text-xs font-medium bg-black/50 px-2 py-0.5 rounded-sm backdrop-blur-xs">
-                    <Flame className={`w-3.5 h-3.5 ${product.heatLevel > 0 ? 'text-amber-400' : 'text-slate-300'}`} />
-                    <span>Heat: {product.heatLevel}/5</span>
-                  </div>
                 </div>
 
                 {/* Details Body */}

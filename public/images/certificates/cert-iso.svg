@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 640" width="900" height="640">
+  <rect width="900" height="640" fill="#FAF8F2"/>
+  <rect x="24" y="24" width="852" height="592" fill="none" stroke="#007832" stroke-width="4"/>
+  <rect x="36" y="36" width="828" height="568" fill="none" stroke="#C9B98A" stroke-width="1.5"/>
+  <rect x="70" y="76" width="240" height="38" rx="4" fill="#007832"/>
+  <text x="190" y="101" text-anchor="middle" font-family="sans-serif" font-size="15" font-weight="700" fill="#FFFFFF" letter-spacing="1.5">ISO 22000:2018</text>
+  <text x="70" y="178" font-family="Georgia, serif" font-size="22" fill="#5C6B61" letter-spacing="3">CERTIFICATE OF COMPLIANCE</text>
+  <text x="70" y="240" font-family="Georgia, serif" font-size="40" font-weight="700" fill="#142419">Food Safety Management System</text>
+  <line x1="70" y1="274" x2="540" y2="274" stroke="#D6CEB8" stroke-width="2"/>
+  <text x="70" y="326" font-family="sans-serif" font-size="18" fill="#4B6353">Awarded To</text>
+  <text x="70" y="364" font-family="Georgia, serif" font-size="30" font-weight="700" fill="#142419">Rich Mount Metallic &amp; Allied Exporters Pvt. Ltd.</text>
+  <text x="70" y="404" font-family="sans-serif" font-size="17" fill="#5C6B61">Alappuzha, Kerala, India • Export-Grade Spices, Pulses, Rice &amp; Agro Products</text>
+  <text x="70" y="486" font-family="sans-serif" font-size="15" fill="#6B7B70">ISSUING AUTHORITY</text>
+  <text x="70" y="514" font-family="sans-serif" font-size="20" font-weight="600" fill="#142419">Bureau Veritas Quality International</text>
+  <text x="530" y="486" font-family="sans-serif" font-size="15" fill="#6B7B70">CREDENTIAL NUMBER</text>
+  <text x="530" y="514" font-family="monospace" font-size="20" font-weight="700" fill="#007832">BV-FSMS-2024-89021</text>
+  <circle cx="760" cy="190" r="62" fill="#007832" opacity="0.12"/>
+  <circle cx="760" cy="190" r="48" fill="none" stroke="#007832" stroke-width="3" stroke-dasharray="5 4"/>
+  <text x="760" y="186" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="700" fill="#007832" letter-spacing="1">VERIFIED</text>
+  <text x="760" y="206" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="600" fill="#007832">EXPORT QA</text>
+</svg>

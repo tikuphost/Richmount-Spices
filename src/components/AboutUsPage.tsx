@@ -1,70 +1,48 @@
 import React from 'react';
-import { motion } from 'motion/react';
-import { 
-  Leaf, 
-  Award, 
-  ShieldCheck, 
-  Globe2, 
-  Package, 
-  FileCheck, 
-  Truck, 
+import {
+  Leaf,
+  Award,
+  ShieldCheck,
+  Globe2,
+  Package,
+  Truck,
   Sparkles,
   CheckCircle2,
   Boxes,
   Factory,
   Layers,
   SearchCheck,
-  Building2,
-  Mail,
-  Phone
+  MapPin,
+  Users
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
+import type { WhyRichmountPillar } from '../types';
+
+const ICON_MAP: Record<WhyRichmountPillar['icon'], React.FC<{ className?: string }>> = {
+  Award,
+  Package,
+  Layers,
+  Truck,
+  Boxes,
+  Factory,
+  SearchCheck,
+  Leaf,
+  ShieldCheck,
+  Globe2
+};
 
 export const AboutUsPage: React.FC = () => {
-  const { setIsCertModalOpen, setIsQuoteModalOpen, setActivePage } = useApp();
+  const {
+    setIsCertModalOpen,
+    setIsQuoteModalOpen,
+    companySettings,
+    siteContent,
+    siteVisibility
+  } = useApp();
 
-  const whyChoosePillars = [
-    {
-      icon: Award,
-      title: 'Export Grade Quality',
-      desc: 'Selected from premier agricultural belts, rigorously tested to meet stringent international quality benchmarks.'
-    },
-    {
-      icon: Package,
-      title: 'International Packaging Standards',
-      desc: 'Moisture-proof, freshness-locked transparent standup pouches, PET/glass jars, and bulk export packaging.'
-    },
-    {
-      icon: Layers,
-      title: 'Private Label Solutions',
-      desc: 'End-to-end OEM manufacturing, custom branding, barcode printing, and formulation services for global brands.'
-    },
-    {
-      icon: Truck,
-      title: 'Global Logistics Support',
-      desc: 'Seamless ocean freight and air cargo forwarding with full container loading (FCL & LCL) worldwide.'
-    },
-    {
-      icon: Boxes,
-      title: 'Bulk & Retail Packing Options',
-      desc: 'Flexible packaging configurations from retail-ready 100g/250g/500g pouches up to 25kg/50kg bulk sacks.'
-    },
-    {
-      icon: Factory,
-      title: 'Consistent Supply Chain',
-      desc: 'Direct farm partnerships ensuring year-round supply stability and steady price predictability.'
-    },
-    {
-      icon: SearchCheck,
-      title: 'Quality Inspection & Documentation',
-      desc: 'Complete inspection certificates, lab COA, Phytosanitary clearance, and Spices Board of India approval.'
-    },
-    {
-      icon: Leaf,
-      title: 'Sustainable Sourcing',
-      desc: 'Ethical agricultural practices supporting farmer prosperity and ecological biodiversity across India.'
-    }
-  ];
+  const whyChoosePillars = (siteContent.whyRichmountPillars || []).filter(p => p.enabled);
+  const activeMilestones = (siteContent.milestones || []).filter(m => m.enabled);
+  const activeTeam = (siteContent.teamMembers || []).filter(t => t.enabled);
 
   const commitments = [
     { title: 'Premium Quality Selection', desc: 'Handpicked raw spices and agro commodities.' },
@@ -89,18 +67,17 @@ export const AboutUsPage: React.FC = () => {
   return (
     <div className="py-12 bg-[#FBFDF9] min-h-screen">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
-        
         {/* Header Badge & Title */}
         <div className="text-center max-w-3xl mx-auto space-y-4">
           <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#E2ECE5] text-[#007832] text-xs font-semibold uppercase tracking-wider">
             <Leaf className="w-3.5 h-3.5 text-[#76BD1F]" />
-            About Richmount Exim
+            About Us
           </div>
           <h1 className="font-serif-title text-3xl sm:text-4xl lg:text-5xl font-bold text-[#142419]">
-            Rich Mount Metallic & Allied Exporters Private Limited
+            {companySettings.companyName}
           </h1>
           <p className="text-sm sm:text-base text-[#4B6353] leading-relaxed">
-            A trusted Indian exporter delivering premium spices, herbs, food ingredients, and agricultural products to global markets.
+            {companySettings.tagline}
           </p>
         </div>
 
@@ -113,80 +90,156 @@ export const AboutUsPage: React.FC = () => {
               </span>
             </div>
             <h2 className="font-serif-title text-2xl sm:text-3xl font-bold text-[#142419]">
-              Delivering India\'s Finest Spices to the World
+              Delivering India's Finest Spices to the World
             </h2>
             <p className="text-sm text-[#4B6353] leading-relaxed">
               We combine traditional sourcing practices with modern processing and international packaging standards to provide products that consistently meet export quality expectations.
             </p>
             <p className="text-sm text-[#4B6353] leading-relaxed">
-              With an unwavering commitment to purity, hygiene, and customer satisfaction, Richmount serves importers, wholesalers, distributors, and private label brands worldwide.
+              With an unwavering commitment to purity, hygiene, and customer satisfaction, Richmount serves importers, wholesalers, distributors, and private label brands across {siteContent.sourcingStats.countriesExported}+ countries.
             </p>
 
-            {/* Trust Badges from Page 2 */}
+            {/* Live Sourcing KPIs from SQL */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4">
               {[
-                { title: 'Pure Ingredients', icon: Sparkles },
-                { title: 'Strict Quality Control', icon: ShieldCheck },
-                { title: 'Global Export Expertise', icon: Globe2 },
-                { title: 'Trusted Globally', icon: Award }
-              ].map((badge, i) => {
-                const Icon = badge.icon;
-                return (
-                  <div key={i} className="p-3 rounded-xl bg-[#F3F8F4] border border-[#DFEAE2] text-center">
-                    <Icon className="w-5 h-5 text-[#007832] mx-auto mb-1.5" />
-                    <span className="text-xs font-bold text-[#142419] block">{badge.title}</span>
-                  </div>
-                );
-              })}
+                { label: 'Partner Farms', val: `${siteContent.sourcingStats.totalPartnerFarms}+` },
+                { label: 'Countries Served', val: `${siteContent.sourcingStats.countriesExported}+` },
+                { label: 'Annual Export', val: siteContent.sourcingStats.annualMetricTons },
+                { label: 'Direct Farmers', val: `${siteContent.sourcingStats.directFarmersSupported}+` }
+              ].map((stat, i) => (
+                <div key={i} className="p-3 rounded-xl bg-[#F3F8F4] border border-[#DFEAE2] text-center">
+                  <span className="text-lg font-bold text-[#007832] block tabular-nums">{stat.val}</span>
+                  <span className="text-[11px] font-semibold text-[#4B6353] block mt-0.5">{stat.label}</span>
+                </div>
+              ))}
             </div>
           </div>
 
           <div className="lg:col-span-5 relative rounded-2xl overflow-hidden shadow-lg border border-[#DFEAE2] bg-[#E2ECE5] h-80 sm:h-96">
             <img
-              src="https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=1200&q=80"
-              alt="Richmount Premium Spices"
+              src="/images/banners/kerala-plantation.jpg"
+              alt="Richmount Premium Spices Plantation"
+              referrerPolicy="no-referrer"
               className="w-full h-full object-cover"
             />
           </div>
         </div>
 
-        {/* Why Choose Richmount (8 Pillars from Page 2) */}
-        <div className="space-y-8">
-          <div className="text-center max-w-2xl mx-auto">
-            <h2 className="font-serif-title text-3xl font-bold text-[#142419]">
-              Why Choose Richmount?
-            </h2>
-            <p className="text-xs sm:text-sm text-[#4B6353] mt-2">
-              Our comprehensive infrastructure supports international clients with purity, speed, and reliability.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {whyChoosePillars.map((pillar, idx) => {
-              const Icon = pillar.icon;
-              return (
+        {/* Heritage Milestones Timeline (SQL-synced) */}
+        {activeMilestones.length > 0 && (
+          <div className="space-y-8">
+            <div className="text-center max-w-2xl mx-auto">
+              <h2 className="font-serif-title text-3xl font-bold text-[#142419]">
+                Our Journey & Heritage Milestones
+              </h2>
+              <p className="text-xs sm:text-sm text-[#4B6353] mt-2">
+                Decades of direct Indian agricultural heritage and modern export excellence.
+              </p>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              {activeMilestones.map((m) => (
                 <div
-                  key={idx}
-                  className="bg-white rounded-2xl p-6 border border-[#DFEAE2] shadow-xs hover:border-[#76BD1F] hover:shadow-md transition-all flex flex-col justify-between"
+                  key={m.id}
+                  className="bg-white rounded-2xl p-6 border border-[#DFEAE2] shadow-xs flex flex-col justify-between"
                 >
                   <div>
-                    <div className="w-10 h-10 rounded-xl bg-[#F3F8F4] border border-[#DFEAE2] flex items-center justify-center text-[#007832] mb-4">
-                      <Icon className="w-5 h-5 text-[#007832]" />
-                    </div>
-                    <h3 className="font-serif-title text-base font-bold text-[#142419] mb-2">
-                      {pillar.title}
+                    <span className="text-xs font-bold font-mono text-[#007832] bg-[#EEF7F1] px-2.5 py-1 rounded-md">
+                      {m.year}
+                    </span>
+                    <h3 className="font-serif-title text-base font-bold text-[#142419] mt-3 mb-2">
+                      {m.title}
                     </h3>
-                    <p className="text-xs text-[#4B6353] leading-relaxed">
-                      {pillar.desc}
-                    </p>
+                    <p className="text-xs text-[#4B6353] leading-relaxed">{m.description}</p>
+                  </div>
+                  <div className="mt-4 pt-3 border-t border-[#DFEAE2] flex items-center gap-1.5 text-xs text-[#4A9A6B] font-medium">
+                    <MapPin className="w-3.5 h-3.5 shrink-0" />
+                    <span>{m.location}</span>
                   </div>
                 </div>
-              );
-            })}
+              ))}
+            </div>
           </div>
-        </div>
+        )}
 
-        {/* Our Commitment (6 Points from Page 2) */}
+        {/* Why Choose Richmount (SQL-synced) */}
+        {siteVisibility.whyRichmount && whyChoosePillars.length > 0 && (
+          <div className="space-y-8">
+            <div className="text-center max-w-2xl mx-auto">
+              <h2 className="font-serif-title text-3xl font-bold text-[#142419]">
+                {siteContent.whyRichmountTitle || 'Why Choose Richmount?'}
+              </h2>
+              <p className="text-xs sm:text-sm text-[#4B6353] mt-2">
+                {siteContent.whyRichmountSubtitle}
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              {whyChoosePillars.map((pillar) => {
+                const Icon = ICON_MAP[pillar.icon] || Award;
+                return (
+                  <div
+                    key={pillar.id}
+                    className="bg-white rounded-2xl p-6 border border-[#DFEAE2] shadow-xs hover:border-[#76BD1F] hover:shadow-md transition-all flex flex-col justify-between"
+                  >
+                    <div>
+                      <div className="w-10 h-10 rounded-xl bg-[#F3F8F4] border border-[#DFEAE2] flex items-center justify-center text-[#007832] mb-4">
+                        <Icon className="w-5 h-5 text-[#007832]" />
+                      </div>
+                      <h3 className="font-serif-title text-base font-bold text-[#142419] mb-2">
+                        {pillar.title}
+                      </h3>
+                      <p className="text-xs text-[#4B6353] leading-relaxed">
+                        {pillar.desc}
+                      </p>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        )}
+
+        {/* Leadership & Team Members (SQL-synced & Toggleable) */}
+        {siteVisibility.teamSection && activeTeam.length > 0 && (
+          <div className="space-y-8">
+            <div className="text-center max-w-2xl mx-auto">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#E2ECE5] text-[#007832] text-xs font-semibold uppercase tracking-wider mb-2">
+                <Users className="w-3.5 h-3.5 text-[#76BD1F]" />
+                Leadership & Export Specialists
+              </div>
+              <h2 className="font-serif-title text-3xl font-bold text-[#142419]">
+                Meet Our Team
+              </h2>
+              <p className="text-xs sm:text-sm text-[#4B6353] mt-2">
+                Agronomists, quality specialists, and global trade experts dedicated to every shipment.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              {activeTeam.map((member) => (
+                <div
+                  key={member.id}
+                  className="bg-white rounded-2xl p-6 border border-[#DFEAE2] shadow-xs text-center space-y-3"
+                >
+                  <img
+                    src={member.avatar || '/images/avatars/avatar-1.svg'}
+                    alt={member.name}
+                    className="w-20 h-20 rounded-full mx-auto object-cover border-2 border-[#DFEAE2]"
+                  />
+                  <div>
+                    <h3 className="font-serif-title text-base font-bold text-[#142419]">
+                      {member.name}
+                    </h3>
+                    <p className="text-xs font-semibold text-[#007832] mt-0.5">{member.role}</p>
+                  </div>
+                  <p className="text-xs text-[#4B6353] leading-relaxed">{member.bio}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* Our Commitment */}
         <div className="bg-[#142419] text-white rounded-3xl p-8 sm:p-12 space-y-8">
           <div className="text-center max-w-2xl mx-auto space-y-2">
             <span className="text-xs uppercase tracking-widest text-[#76BD1F] font-bold">
@@ -213,12 +266,12 @@ export const AboutUsPage: React.FC = () => {
           </div>
         </div>
 
-        {/* Packaging & Export Capabilities (Page 7) */}
+        {/* Packaging & Export Capabilities */}
         <div className="space-y-8">
           <div className="text-center max-w-2xl mx-auto">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#E2ECE5] text-[#007832] text-xs font-semibold uppercase tracking-wider mb-2">
-              <Package className="w-3.5 h-3.5 text-[#76BD1F]" />
-              Page 7 Capability Overview
+              <Sparkles className="w-3.5 h-3.5 text-[#76BD1F]" />
+              Export Packaging
             </div>
             <h2 className="font-serif-title text-3xl font-bold text-[#142419]">
               Packaging & Export Capability
@@ -247,15 +300,17 @@ export const AboutUsPage: React.FC = () => {
             Sourced with Care. Delivered with Trust.
           </h3>
           <p className="text-xs sm:text-sm text-[#A9D2BB] max-w-xl mx-auto leading-relaxed">
-            Headquartered in Alappuzha, Kerala, ready to serve global importers, distributors, and private label partners with India\'s finest spices and agricultural products.
+            {companySettings.address} — ready to serve global importers, distributors, and private label partners with India's finest spices and agricultural products.
           </p>
           <div className="flex flex-wrap items-center justify-center gap-4">
-            <button
-              onClick={() => setIsQuoteModalOpen(true)}
-              className="px-6 py-3 rounded-xl bg-[#76BD1F] hover:bg-[#68a81b] text-[#142419] text-xs sm:text-sm font-bold shadow-xs transition-colors cursor-pointer"
-            >
-              Ask For Quotation
-            </button>
+            {siteVisibility.askForQuotation && (
+              <button
+                onClick={() => setIsQuoteModalOpen(true)}
+                className="px-6 py-3 rounded-xl bg-[#76BD1F] hover:bg-[#68a81b] text-[#142419] text-xs sm:text-sm font-bold shadow-xs transition-colors cursor-pointer"
+              >
+                Ask For Quotation
+              </button>
+            )}
             <button
               onClick={() => setIsCertModalOpen(true)}
               className="px-6 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs sm:text-sm font-semibold border border-white/20 transition-colors cursor-pointer"
@@ -264,7 +319,6 @@ export const AboutUsPage: React.FC = () => {
             </button>
           </div>
         </div>
-
       </div>
     </div>
   );
