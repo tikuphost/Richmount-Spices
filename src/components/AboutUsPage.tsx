@@ -17,6 +17,7 @@ import {
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import type { WhyRichmountPillar } from '../types';
+import { withBasePath } from '../utils/assetUrl';
 
 const ICON_MAP: Record<WhyRichmountPillar['icon'], React.FC<{ className?: string }>> = {
   Award,
@@ -117,7 +118,7 @@ export const AboutUsPage: React.FC = () => {
 
           <div className="lg:col-span-5 relative rounded-2xl overflow-hidden shadow-lg border border-[#DFEAE2] bg-[#E2ECE5] h-80 sm:h-96">
             <img
-              src="/images/banners/kerala-plantation.jpg"
+              src={withBasePath('/images/banners/kerala-plantation.jpg')}
               alt="Richmount Premium Spices Plantation"
               referrerPolicy="no-referrer"
               className="w-full h-full object-cover"

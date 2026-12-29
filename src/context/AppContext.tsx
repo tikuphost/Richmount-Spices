@@ -22,6 +22,7 @@ import {
   SiteVisibility,
   SiteContent
 } from '../types';
+import { withBasePath } from '../utils/assetUrl';
 import { 
   INITIAL_HERO_BANNERS, 
   INITIAL_CATEGORIES, 
@@ -236,6 +237,97 @@ interface AppContextType {
 
 const AppContext = createContext<AppContextType | undefined>(undefined);
 
+function safeStorageGet(key: string): string | null {
+  try {
+    return typeof window !== 'undefined' ? window.localStorage.getItem(key) : null;
+  } catch {
+    return null;
+  }
+}
+
+function safeStorageSet(key: string, value: string): void {
+  try {
+    if (typeof window !== 'undefined') {
+      window.localStorage.setItem(key, value);
+    }
+  } catch {
+    // Ignore quota or privacy-mode storage errors
+  }
+}
+
+function safeStorageRemove(key: string): void {
+  try {
+    if (typeof window !== 'undefined') {
+      window.localStorage.removeItem(key);
+    }
+  } catch {
+    // Ignore storage errors
+  }
+}
+
+function safeJsonParse<T>(raw: string | null, fallback: T): T {
+  if (!raw) return fallback;
+  try {
+    const parsed = JSON.parse(raw);
+    return parsed ?? fallback;
+  } catch {
+    return fallback;
+  }
+}
+
+function normalizeBannerAssets(list: HeroBanner[]): HeroBanner[] {
+  return list.map(b => ({
+    ...b,
+    imageUrl: withBasePath(b.imageUrl),
+    videoUrl: b.videoUrl ? withBasePath(b.videoUrl) : b.videoUrl
+  }));
+}
+
+function normalizeCategoryAssets(list: Category[]): Category[] {
+  return list.map(c => ({ ...c, imageUrl: withBasePath(c.imageUrl) }));
+}
+
+function normalizeProductAssets(list: SpiceProduct[]): SpiceProduct[] {
+  return list.map(p => ({ ...p, imageUrl: withBasePath(p.imageUrl) }));
+}
+
+function normalizeCertificateAssets(list: Certificate[]): Certificate[] {
+  return list.map(c => ({
+    ...c,
+    certificateImageUrl: c.certificateImageUrl ? withBasePath(c.certificateImageUrl) : c.certificateImageUrl
+  }));
+}
+
+function normalizeBlogAssets(list: BlogPost[]): BlogPost[] {
+  return list.map(p => ({
+    ...p,
+    coverImage: withBasePath(p.coverImage),
+    author: p.author ? { ...p.author, avatar: withBasePath(p.author.avatar) } : p.author,
+    comments: Array.isArray(p.comments)
+      ? p.comments.map(c => ({ ...c, authorAvatar: c.authorAvatar ? withBasePath(c.authorAvatar) : c.authorAvatar }))
+      : []
+  }));
+}
+
+function normalizeCompanyAssets(settings: CompanySettings): CompanySettings {
+  return {
+    ...settings,
+    logoUrl: settings.logoUrl ? withBasePath(settings.logoUrl) : settings.logoUrl
+  };
+}
+
+function normalizeSiteContentAssets(content: SiteContent): SiteContent {
+  return {
+    ...content,
+    stories: Array.isArray(content.stories)
+      ? content.stories.map(s => ({ ...s, image: withBasePath(s.image) }))
+      : [],
+    teamMembers: Array.isArray(content.teamMembers)
+      ? content.teamMembers.map(t => ({ ...t, avatar: withBasePath(t.avatar) }))
+      : []
+  };
+}
+
 export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   // Navigation
   const [activePage, setActivePage] = useState<NavPage>('home');
@@ -252,145 +344,158 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
   // Local storage loaded states with fallbacks
   const [banners, setBanners] = useState<HeroBanner[]>(() => {
-    const saved = localStorage.getItem('richmount_banners');
-    if (!saved) return INITIAL_HERO_BANNERS;
+    const saved = safeStorageGet('richmount_banners');
+    if (!saved) return normalizeBannerAssets(INITIAL_HERO_BANNERS);
     try {
       const parsed: HeroBanner[] = JSON.parse(saved);
+      if (!Array.isArray(parsed)) return normalizeBannerAssets(INITIAL_HERO_BANNERS);
       const defaultsById = new Map(INITIAL_HERO_BANNERS.map(b => [b.id, b]));
-      return parsed.map(b => {
-        const def = defaultsById.get(b.id);
-        if (
-          def &&
-          (!b.imageUrl ||
-            b.imageUrl.includes('images.unsplash.com') ||
-            (b.videoUrl && b.videoUrl.includes('assets.mixkit.co')))
-        ) {
-          return {
-            ...b,
-            imageUrl: def.imageUrl,
-            videoUrl: def.videoUrl,
-            mediaType: def.mediaType
-          };
-        }
-        return b;
-      });
+      return normalizeBannerAssets(
+        parsed.map(b => {
+          const def = defaultsById.get(b.id);
+          if (
+            def &&
+            (!b.imageUrl ||
+              b.imageUrl.includes('images.unsplash.com') ||
+              (b.videoUrl && b.videoUrl.includes('assets.mixkit.co')))
+          ) {
+            return {
+              ...b,
+              imageUrl: def.imageUrl,
+              videoUrl: def.videoUrl,
+              mediaType: def.mediaType
+            };
+          }
+          return b;
+        })
+      );
     } catch {
-      return INITIAL_HERO_BANNERS;
+      return normalizeBannerAssets(INITIAL_HERO_BANNERS);
     }
   });
 
   const [categories, setCategories] = useState<Category[]>(() => {
-    const saved = localStorage.getItem('richmount_categories');
-    if (!saved) return INITIAL_CATEGORIES;
+    const saved = safeStorageGet('richmount_categories');
+    if (!saved) return normalizeCategoryAssets(INITIAL_CATEGORIES);
     try {
       const parsed: Category[] = JSON.parse(saved);
+      if (!Array.isArray(parsed)) return normalizeCategoryAssets(INITIAL_CATEGORIES);
       const defaultsById = new Map(INITIAL_CATEGORIES.map(c => [c.id, c.imageUrl]));
-      return parsed.map(c => {
-        const defaultUrl = defaultsById.get(c.id);
-        if (
-          defaultUrl &&
-          (!c.imageUrl ||
-            c.imageUrl.includes('images.unsplash.com') ||
-            c.imageUrl.split('?')[0] === defaultUrl.split('?')[0])
-        ) {
-          return { ...c, imageUrl: defaultUrl };
-        }
-        return c;
-      });
+      return normalizeCategoryAssets(
+        parsed.map(c => {
+          const defaultUrl = defaultsById.get(c.id);
+          if (
+            defaultUrl &&
+            (!c.imageUrl ||
+              c.imageUrl.includes('images.unsplash.com') ||
+              c.imageUrl.split('?')[0] === defaultUrl.split('?')[0])
+          ) {
+            return { ...c, imageUrl: defaultUrl };
+          }
+          return c;
+        })
+      );
     } catch {
-      return INITIAL_CATEGORIES;
+      return normalizeCategoryAssets(INITIAL_CATEGORIES);
     }
   });
 
   const [products, setProducts] = useState<SpiceProduct[]>(() => {
-    const saved = localStorage.getItem('richmount_products');
-    if (!saved) return INITIAL_PRODUCTS;
+    const saved = safeStorageGet('richmount_products');
+    if (!saved) return normalizeProductAssets(INITIAL_PRODUCTS);
     try {
       const parsed: SpiceProduct[] = JSON.parse(saved);
+      if (!Array.isArray(parsed)) return normalizeProductAssets(INITIAL_PRODUCTS);
       const defaultsById = new Map(INITIAL_PRODUCTS.map(p => [p.id, p.imageUrl]));
-      return parsed.map(p => {
-        const defaultUrl = defaultsById.get(p.id);
-        if (
-          defaultUrl &&
-          (!p.imageUrl ||
-            p.imageUrl.includes('images.unsplash.com') ||
-            p.imageUrl.split('?')[0] === defaultUrl.split('?')[0])
-        ) {
-          return { ...p, imageUrl: defaultUrl };
-        }
-        return p;
-      });
+      return normalizeProductAssets(
+        parsed.map(p => {
+          const defaultUrl = defaultsById.get(p.id);
+          if (
+            defaultUrl &&
+            (!p.imageUrl ||
+              p.imageUrl.includes('images.unsplash.com') ||
+              p.imageUrl.split('?')[0] === defaultUrl.split('?')[0])
+          ) {
+            return { ...p, imageUrl: defaultUrl };
+          }
+          return p;
+        })
+      );
     } catch {
-      return INITIAL_PRODUCTS;
+      return normalizeProductAssets(INITIAL_PRODUCTS);
     }
   });
 
   const [certificates, setCertificates] = useState<Certificate[]>(() => {
-    const saved = localStorage.getItem('richmount_certificates');
-    if (!saved) return INITIAL_CERTIFICATES;
+    const saved = safeStorageGet('richmount_certificates');
+    if (!saved) return normalizeCertificateAssets(INITIAL_CERTIFICATES);
     try {
       const parsed: Certificate[] = JSON.parse(saved);
+      if (!Array.isArray(parsed)) return normalizeCertificateAssets(INITIAL_CERTIFICATES);
       const defaultsById = new Map(INITIAL_CERTIFICATES.map(c => [c.id, c.certificateImageUrl]));
-      return parsed.map(c => {
-        const defUrl = defaultsById.get(c.id);
-        if (defUrl && (!c.certificateImageUrl || c.certificateImageUrl.includes('images.unsplash.com'))) {
-          return { ...c, certificateImageUrl: defUrl };
-        }
-        return c;
-      });
+      return normalizeCertificateAssets(
+        parsed.map(c => {
+          const defUrl = defaultsById.get(c.id);
+          if (defUrl && (!c.certificateImageUrl || c.certificateImageUrl.includes('images.unsplash.com'))) {
+            return { ...c, certificateImageUrl: defUrl };
+          }
+          return c;
+        })
+      );
     } catch {
-      return INITIAL_CERTIFICATES;
+      return normalizeCertificateAssets(INITIAL_CERTIFICATES);
     }
   });
 
   const [blogPosts, setBlogPosts] = useState<BlogPost[]>(() => {
-    const saved = localStorage.getItem('richmount_blogs');
-    if (!saved) return INITIAL_BLOG_POSTS;
+    const saved = safeStorageGet('richmount_blogs');
+    if (!saved) return normalizeBlogAssets(INITIAL_BLOG_POSTS);
     try {
       const parsed: BlogPost[] = JSON.parse(saved);
+      if (!Array.isArray(parsed)) return normalizeBlogAssets(INITIAL_BLOG_POSTS);
       const defaultsById = new Map(INITIAL_BLOG_POSTS.map(p => [p.id, p]));
-      return parsed.map(p => {
-        const def = defaultsById.get(p.id);
-        const coverImage =
-          def && (!p.coverImage || p.coverImage.includes('images.unsplash.com'))
-            ? def.coverImage
-            : p.coverImage;
-        const authorAvatar =
-          p.author?.avatar && p.author.avatar.includes('images.unsplash.com')
-            ? def?.author?.avatar || '/images/avatars/avatar-6.svg'
-            : p.author?.avatar;
-        return {
-          ...p,
-          coverImage,
-          author: p.author ? { ...p.author, avatar: authorAvatar } : p.author
-        };
-      });
+      return normalizeBlogAssets(
+        parsed.map(p => {
+          const def = defaultsById.get(p.id);
+          const coverImage =
+            def && (!p.coverImage || p.coverImage.includes('images.unsplash.com'))
+              ? def.coverImage
+              : p.coverImage;
+          const authorAvatar =
+            p.author?.avatar && p.author.avatar.includes('images.unsplash.com')
+              ? def?.author?.avatar || '/images/avatars/avatar-6.svg'
+              : p.author?.avatar;
+          return {
+            ...p,
+            coverImage,
+            author: p.author ? { ...p.author, avatar: authorAvatar } : p.author
+          };
+        })
+      );
     } catch {
-      return INITIAL_BLOG_POSTS;
+      return normalizeBlogAssets(INITIAL_BLOG_POSTS);
     }
   });
 
-  const [faqs, setFaqs] = useState<FAQItem[]>(() => {
-    const saved = localStorage.getItem('richmount_faqs');
-    return saved ? JSON.parse(saved) : INITIAL_FAQS;
-  });
+  const [faqs, setFaqs] = useState<FAQItem[]>(() =>
+    safeJsonParse(safeStorageGet('richmount_faqs'), INITIAL_FAQS)
+  );
 
-  const [careers, setCareers] = useState<CareerOpening[]>(() => {
-    const saved = localStorage.getItem('richmount_careers');
-    return saved ? JSON.parse(saved) : INITIAL_CAREER_OPENINGS;
-  });
+  const [careers, setCareers] = useState<CareerOpening[]>(() =>
+    safeJsonParse(safeStorageGet('richmount_careers'), INITIAL_CAREER_OPENINGS)
+  );
 
-  const [jobApplications, setJobApplications] = useState<JobApplication[]>(() => {
-    const saved = localStorage.getItem('richmount_job_applications');
-    return saved ? JSON.parse(saved) : INITIAL_JOB_APPLICATIONS;
-  });
+  const [jobApplications, setJobApplications] = useState<JobApplication[]>(() =>
+    safeJsonParse(safeStorageGet('richmount_job_applications'), INITIAL_JOB_APPLICATIONS)
+  );
 
-  const [pushNotifications, setPushNotifications] = useState<PushNotification[]>(() => {
-    const saved = localStorage.getItem('richmount_push_notifications');
-    return saved ? JSON.parse(saved) : INITIAL_PUSH_NOTIFICATIONS;
-  });
+  const [pushNotifications, setPushNotifications] = useState<PushNotification[]>(() =>
+    safeJsonParse(safeStorageGet('richmount_push_notifications'), INITIAL_PUSH_NOTIFICATIONS)
+  );
 
-  const [adminAccounts, setAdminAccounts] = useState<AdminAccount[]>(INITIAL_ADMIN_ACCOUNTS);
+  const [adminAccounts, setAdminAccounts] = useState<AdminAccount[]>(() =>
+    INITIAL_ADMIN_ACCOUNTS.map(a => ({ ...a, avatar: withBasePath(a.avatar) }))
+  );
 
   // Admin auth token & active admin strictly in React memory (never persisted in localStorage)
   const [adminToken, setAdminToken] = useState<string | null>(null);
@@ -415,14 +520,16 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const [analytics] = useState(INITIAL_ANALYTICS);
 
   // Users & Public Viewer Auth
-  const [usersList, setUsersList] = useState<CurrentUser[]>(INITIAL_USERS);
+  const [usersList, setUsersList] = useState<CurrentUser[]>(() =>
+    INITIAL_USERS.map(u => ({ ...u, avatar: withBasePath(u.avatar) }))
+  );
   const [currentUser, setCurrentUser] = useState<CurrentUser>(() => {
-    const saved = localStorage.getItem('richmount_user');
+    const saved = safeStorageGet('richmount_user');
     if (saved) {
       try {
         const parsed = JSON.parse(saved);
         if (parsed && parsed.role !== 'super_admin' && parsed.role !== 'export_manager') {
-          return parsed;
+          return { ...parsed, avatar: withBasePath(parsed.avatar || '/images/avatars/avatar-6.svg') };
         }
       } catch {
         // fallback to guest
@@ -433,37 +540,38 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       name: 'Guest Visitor',
       email: 'visitor@richmountexim.com',
       role: 'customer',
-      avatar: '/images/avatars/avatar-6.svg',
+      avatar: withBasePath('/images/avatars/avatar-6.svg'),
       title: 'Website Visitor',
       status: 'active'
     };
   });
 
   // Quote cart items
-  const [quoteItems, setQuoteItems] = useState<QuotationItem[]>(() => {
-    const saved = localStorage.getItem('richmount_quote_items');
-    return saved ? JSON.parse(saved) : [];
-  });
+  const [quoteItems, setQuoteItems] = useState<QuotationItem[]>(() =>
+    safeJsonParse(safeStorageGet('richmount_quote_items'), [])
+  );
 
   // Live Customer & Admin Chat State
   const [chatSessions, setChatSessions] = useState<ChatSession[]>(INITIAL_CHAT_SESSIONS);
 
-  const [companySettings, setCompanySettings] = useState<CompanySettings>(INITIAL_COMPANY_SETTINGS);
+  const [companySettings, setCompanySettings] = useState<CompanySettings>(() =>
+    normalizeCompanyAssets(INITIAL_COMPANY_SETTINGS)
+  );
   const [socialLinks, setSocialLinks] = useState<SocialLink[]>(INITIAL_SOCIAL_LINKS);
   const [siteVisibility, setSiteVisibility] = useState<SiteVisibility>(INITIAL_SITE_VISIBILITY);
-  const [siteContent, setSiteContent] = useState<SiteContent>(INITIAL_SITE_CONTENT);
+  const [siteContent, setSiteContent] = useState<SiteContent>(() =>
+    normalizeSiteContentAssets(INITIAL_SITE_CONTENT)
+  );
 
   const [chatMessages, setChatMessages] = useState<ChatMessage[]>(INITIAL_CHAT_MESSAGES);
 
   const [isChatWidgetOpen, setIsChatWidgetOpen] = useState<boolean>(false);
   const [customerIdentifier, setCustomerIdentifierState] = useState<string>(() => {
-    return localStorage.getItem('richmount_customer_identifier') || '';
+    return safeStorageGet('richmount_customer_identifier') || '';
   });
 
-  const [availableTags, setAvailableTags] = useState<string[]>(() => {
-    const saved = localStorage.getItem('richmount_chat_tags');
-    if (saved) return JSON.parse(saved);
-    return [
+  const [availableTags, setAvailableTags] = useState<string[]>(() =>
+    safeJsonParse(safeStorageGet('richmount_chat_tags'), [
       'VIP Buyer',
       'Sample Request',
       'Export Quotation',
@@ -478,79 +586,79 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       'Wholesale Contract',
       'Air Freight',
       'FCL Container'
-    ];
-  });
+    ])
+  );
 
   // Toasts
   const [toasts, setToasts] = useState<ToastNotification[]>([]);
 
-  // Sync to localStorage
+  // Sync to localStorage safely
   useEffect(() => {
-    localStorage.setItem('richmount_banners', JSON.stringify(banners));
+    safeStorageSet('richmount_banners', JSON.stringify(banners));
   }, [banners]);
 
   useEffect(() => {
-    localStorage.setItem('richmount_categories', JSON.stringify(categories));
+    safeStorageSet('richmount_categories', JSON.stringify(categories));
   }, [categories]);
 
   useEffect(() => {
-    localStorage.setItem('richmount_products', JSON.stringify(products));
+    safeStorageSet('richmount_products', JSON.stringify(products));
   }, [products]);
 
   useEffect(() => {
-    localStorage.setItem('richmount_certificates', JSON.stringify(certificates));
+    safeStorageSet('richmount_certificates', JSON.stringify(certificates));
   }, [certificates]);
 
   useEffect(() => {
-    localStorage.setItem('richmount_blogs', JSON.stringify(blogPosts));
+    safeStorageSet('richmount_blogs', JSON.stringify(blogPosts));
   }, [blogPosts]);
 
   useEffect(() => {
-    localStorage.setItem('richmount_faqs', JSON.stringify(faqs));
+    safeStorageSet('richmount_faqs', JSON.stringify(faqs));
   }, [faqs]);
 
   useEffect(() => {
-    localStorage.setItem('richmount_quotations', JSON.stringify(quotations));
+    safeStorageSet('richmount_quotations', JSON.stringify(quotations));
   }, [quotations]);
 
   useEffect(() => {
-    localStorage.setItem('richmount_user', JSON.stringify(currentUser));
+    safeStorageSet('richmount_user', JSON.stringify(currentUser));
   }, [currentUser]);
 
   useEffect(() => {
-    localStorage.setItem('richmount_quote_items', JSON.stringify(quoteItems));
+    safeStorageSet('richmount_quote_items', JSON.stringify(quoteItems));
   }, [quoteItems]);
 
   useEffect(() => {
-    localStorage.setItem('richmount_chat_sessions', JSON.stringify(chatSessions));
+    safeStorageSet('richmount_chat_sessions', JSON.stringify(chatSessions));
   }, [chatSessions]);
 
   useEffect(() => {
-    localStorage.setItem('richmount_chat_messages', JSON.stringify(chatMessages));
+    safeStorageSet('richmount_chat_messages', JSON.stringify(chatMessages));
   }, [chatMessages]);
 
   useEffect(() => {
-    localStorage.setItem('richmount_chat_tags', JSON.stringify(availableTags));
+    safeStorageSet('richmount_chat_tags', JSON.stringify(availableTags));
   }, [availableTags]);
 
   useEffect(() => {
-    localStorage.setItem('richmount_careers', JSON.stringify(careers));
+    safeStorageSet('richmount_careers', JSON.stringify(careers));
   }, [careers]);
 
   useEffect(() => {
-    localStorage.setItem('richmount_job_applications', JSON.stringify(jobApplications));
+    safeStorageSet('richmount_job_applications', JSON.stringify(jobApplications));
   }, [jobApplications]);
 
   useEffect(() => {
-    localStorage.setItem('richmount_push_notifications', JSON.stringify(pushNotifications));
+    safeStorageSet('richmount_push_notifications', JSON.stringify(pushNotifications));
   }, [pushNotifications]);
 
   useEffect(() => {
-    localStorage.setItem('richmount_admin_accounts', JSON.stringify(adminAccounts));
+    safeStorageSet('richmount_admin_accounts', JSON.stringify(adminAccounts));
   }, [adminAccounts]);
 
   useEffect(() => {
-    localStorage.setItem('richmount_users_list', JSON.stringify(usersList));
+    safeStorageSet('richmount_users_list', JSON.stringify(usersList));
   }, [usersList]);
 
   // Authenticated fetch helper attaching memory-only Bearer token
@@ -593,7 +701,11 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const refreshAdminAuthStatus = async () => {
     try {
       const res = await fetch('/api/admin/auth/status');
-      if (!res.ok) return;
+      const contentType = res.headers.get('content-type') || '';
+      if (!res.ok || !contentType.includes('application/json')) {
+        setAdminAuthStatus(prev => ({ ...prev, loading: false }));
+        return;
+      }
       const data = await res.json();
       if (data.success) {
         setAdminAuthStatus({
@@ -602,6 +714,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           usesEnvCredentials: Boolean(data.usesEnvCredentials),
           defaultUsernameHint: data.defaultUsernameHint || 'superadmin'
         });
+      } else {
+        setAdminAuthStatus(prev => ({ ...prev, loading: false }));
       }
     } catch {
       setAdminAuthStatus(prev => ({ ...prev, loading: false }));
@@ -614,28 +728,37 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     const fetchDatabaseData = async () => {
       try {
         const res = await fetch('/api/data/all');
-        if (!res.ok) return;
+        const contentType = res.headers.get('content-type') || '';
+        if (!res.ok || !contentType.includes('application/json')) return;
         const result = await res.json();
         if (result.success && result.data && isMounted) {
           const d = result.data;
-          if (Array.isArray(d.categories)) setCategories(d.categories);
-          if (Array.isArray(d.products)) setProducts(d.products);
-          if (Array.isArray(d.banners)) setBanners(d.banners);
-          if (Array.isArray(d.certificates)) setCertificates(d.certificates);
-          if (Array.isArray(d.blogPosts)) setBlogPosts(d.blogPosts);
+          if (Array.isArray(d.categories)) setCategories(normalizeCategoryAssets(d.categories));
+          if (Array.isArray(d.products)) setProducts(normalizeProductAssets(d.products));
+          if (Array.isArray(d.banners)) setBanners(normalizeBannerAssets(d.banners));
+          if (Array.isArray(d.certificates)) setCertificates(normalizeCertificateAssets(d.certificates));
+          if (Array.isArray(d.blogPosts)) setBlogPosts(normalizeBlogAssets(d.blogPosts));
           if (Array.isArray(d.quotations)) setQuotations(d.quotations);
-          if (Array.isArray(d.users)) setUsersList(d.users);
-          if (Array.isArray(d.adminAccounts)) setAdminAccounts(d.adminAccounts);
+          if (Array.isArray(d.users)) {
+            setUsersList(d.users.map((u: CurrentUser) => ({ ...u, avatar: withBasePath(u.avatar) })));
+          }
+          if (Array.isArray(d.adminAccounts)) {
+            setAdminAccounts(d.adminAccounts.map((a: AdminAccount) => ({ ...a, avatar: withBasePath(a.avatar) })));
+          }
           if (Array.isArray(d.faqs)) setFaqs(d.faqs);
           if (Array.isArray(d.careers)) setCareers(d.careers);
           if (Array.isArray(d.jobApplications)) setJobApplications(d.jobApplications);
           if (Array.isArray(d.chatSessions)) setChatSessions(d.chatSessions);
           if (Array.isArray(d.chatMessages)) setChatMessages(d.chatMessages);
-          if (d.companySettings) setCompanySettings({ ...INITIAL_COMPANY_SETTINGS, ...d.companySettings });
+          if (d.companySettings) {
+            setCompanySettings(normalizeCompanyAssets({ ...INITIAL_COMPANY_SETTINGS, ...d.companySettings }));
+          }
           if (Array.isArray(d.pushNotifications)) setPushNotifications(d.pushNotifications);
           if (Array.isArray(d.socialLinks)) setSocialLinks(d.socialLinks);
           if (d.siteVisibility) setSiteVisibility({ ...INITIAL_SITE_VISIBILITY, ...d.siteVisibility });
-          if (d.siteContent) setSiteContent({ ...INITIAL_SITE_CONTENT, ...d.siteContent });
+          if (d.siteContent) {
+            setSiteContent(normalizeSiteContentAssets({ ...INITIAL_SITE_CONTENT, ...d.siteContent }));
+          }
         }
       } catch (e) {
         console.warn('Backend database initial hydration deferred:', e);
@@ -649,9 +772,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const setCustomerIdentifier = (id: string) => {
     setCustomerIdentifierState(id);
     if (id) {
-      localStorage.setItem('richmount_customer_identifier', id);
+      safeStorageSet('richmount_customer_identifier', id);
     } else {
-      localStorage.removeItem('richmount_customer_identifier');
+      safeStorageRemove('richmount_customer_identifier');
     }
   };
 
@@ -697,7 +820,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         return false;
       }
       setCurrentUser(matched);
-      localStorage.setItem('richmount_user', JSON.stringify(matched));
+      safeStorageSet('richmount_user', JSON.stringify(matched));
       setIsAuthModalOpen(false);
       addToast({
         type: 'success',
@@ -714,7 +837,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       email: trimmed,
       role: 'customer',
       password: password || 'password123',
-      avatar: '/images/avatars/avatar-6.svg',
+      avatar: withBasePath('/images/avatars/avatar-6.svg'),
       title: 'Community Member & Culinary Reader',
       status: 'active',
       joinedDate: new Date().toISOString().split('T')[0],
@@ -722,7 +845,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     };
     setUsersList(prev => [...prev, newViewer]);
     setCurrentUser(newViewer);
-    localStorage.setItem('richmount_user', JSON.stringify(newViewer));
+    safeStorageSet('richmount_user', JSON.stringify(newViewer));
     setIsAuthModalOpen(false);
     addToast({
       type: 'success',
@@ -745,7 +868,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         return existing;
       }
       setCurrentUser(existing);
-      localStorage.setItem('richmount_user', JSON.stringify(existing));
+      safeStorageSet('richmount_user', JSON.stringify(existing));
       setIsAuthModalOpen(false);
       addToast({
         type: 'info',
@@ -761,7 +884,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       email: trimmed,
       role: 'customer',
       password: data.password || 'password123',
-      avatar: data.avatar || '/images/avatars/avatar-6.svg',
+      avatar: withBasePath(data.avatar || '/images/avatars/avatar-6.svg'),
       title: 'Community Contributor & Culinary Reader',
       bio: data.bio || '',
       status: 'active',
@@ -771,7 +894,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
     setUsersList(prev => [...prev, newViewer]);
     setCurrentUser(newViewer);
-    localStorage.setItem('richmount_user', JSON.stringify(newViewer));
+    safeStorageSet('richmount_user', JSON.stringify(newViewer));
     setIsAuthModalOpen(false);
     addToast({
       type: 'success',
@@ -787,12 +910,12 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       name: 'Guest Viewer',
       email: 'guest@richmountspices.com',
       role: 'customer',
-      avatar: '/images/avatars/avatar-6.svg',
+      avatar: withBasePath('/images/avatars/avatar-6.svg'),
       title: 'Guest Reader',
       status: 'active'
     };
     setCurrentUser(guestUser);
-    localStorage.setItem('richmount_user', JSON.stringify(guestUser));
+    safeStorageSet('richmount_user', JSON.stringify(guestUser));
     addToast({
       type: 'info',
       title: 'Signed Out',
