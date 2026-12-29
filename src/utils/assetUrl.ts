@@ -16,8 +16,16 @@ export function withBasePath(url?: string | null): string {
   }
 
   const base = (import.meta.env.BASE_URL || '/').trim();
-  // On root or relative './' builds, return leading-slash path as-is
-  if (!base || base === '/' || base === './') {
+  // On relative './' builds, convert leading-slash local paths to './...' so they resolve inside subpath repos (e.g. GitHub Pages)
+  if (base === './') {
+    if (trimmed.startsWith('./') || trimmed.startsWith('../')) {
+      return trimmed;
+    }
+    return `./${trimmed.replace(/^\/+/, '')}`;
+  }
+
+  // On root '/' builds, return leading-slash path as-is
+  if (!base || base === '/') {
     return trimmed;
   }
 

@@ -18,6 +18,55 @@
   </head>
   <body class="bg-[#FBFDF9] text-[#1A261D] antialiased selection:bg-[#76BD1F]/20 selection:text-[#007832]">
     <div id="root"></div>
+    <script>
+      (function () {
+        var bootErrors = [];
+        window.addEventListener('error', function (e) {
+          var msg = (e && e.message) ? e.message : 'Script or resource failed to load';
+          bootErrors.push(msg);
+        });
+        window.addEventListener('unhandledrejection', function (e) {
+          var msg = e && e.reason ? (e.reason.message || String(e.reason)) : 'Unhandled promise rejection';
+          bootErrors.push(msg);
+        });
+        window.setTimeout(function () {
+          if (window.__RICHMOUNT_MOUNTED__) return;
+          var root = document.getElementById('root');
+          if (!root || root.children.length > 0) return;
+
+          var isUnbuiltSource = !!document.querySelector('script[src*="/src/main.tsx"]');
+          var wrap = document.createElement('div');
+          wrap.setAttribute('style', 'min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;font-family:system-ui,-apple-system,sans-serif;background:#FBFDF9;color:#142419;');
+
+          var card = document.createElement('div');
+          card.setAttribute('style', 'max-width:520px;width:100%;background:#ffffff;border:1px solid #DFEAE2;border-radius:16px;padding:28px;box-shadow:0 10px 30px rgba(0,0,0,0.06);');
+
+          var title = document.createElement('h1');
+          title.textContent = 'Richmount Spices — Deployment Setup Required';
+          title.setAttribute('style', 'margin:0 0 10px 0;font-size:18px;font-weight:700;color:#007832;');
+          card.appendChild(title);
+
+          var body = document.createElement('p');
+          body.setAttribute('style', 'margin:0 0 14px 0;font-size:14px;line-height:1.6;color:#4B6353;');
+          if (isUnbuiltSource) {
+            body.textContent = 'GitHub Pages is currently serving the unbuilt source branch instead of the compiled site. In your GitHub repository, go to Settings -> Pages -> Build and deployment -> Source, select "GitHub Actions", and re-run the "Deploy to GitHub Pages" workflow.';
+          } else {
+            body.textContent = 'The application bundle could not finish loading. Try a hard refresh, or verify your GitHub Pages deployment completed cleanly.';
+          }
+          card.appendChild(body);
+
+          if (bootErrors.length > 0) {
+            var errBox = document.createElement('pre');
+            errBox.setAttribute('style', 'margin:0;padding:12px;border-radius:8px;background:#F4F7F5;color:#991B1B;font-size:12px;white-space:pre-wrap;word-break:break-word;');
+            errBox.textContent = bootErrors.slice(0, 3).join('\n');
+            card.appendChild(errBox);
+          }
+
+          wrap.appendChild(card);
+          root.appendChild(wrap);
+        }, 4500);
+      })();
+    </script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

@@ -64,11 +64,17 @@ function aistudioMediaPlugin(): Plugin {
 }
 // LINT.ThenChange(//depot/google3/java/com/google/alkali/boq/makersuite/applet_dev_service/templates/initializers/react_theme/vite.config.ts:aistudio_media_plugin)
 
-export default defineConfig(() => {
+function resolveBasePath(): string {
   const rawBase = process.env.VITE_BASE_PATH?.trim();
-  const base = rawBase
-    ? (rawBase.endsWith('/') ? rawBase : `${rawBase}/`)
-    : './';
+  if (!rawBase || rawBase === './' || rawBase === '.') {
+    return './';
+  }
+  const stripped = rawBase.replace(/^\/+|\/+$/g, '');
+  return stripped ? `/${stripped}/` : '/';
+}
+
+export default defineConfig(() => {
+  const base = resolveBasePath();
 
   return {
     base,
